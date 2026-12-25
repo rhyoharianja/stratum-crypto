@@ -25,8 +25,9 @@ body {
   background: var(--bg);
   color: var(--text);
 }
-.shell { display: grid; grid-template-columns: 58px 250px 1fr; min-height: 100vh; }
+.shell { display: grid; grid-template-columns: 58px 250px 1fr; min-height: 100vh; align-items: start; }
 .rail {
+  position: sticky; top: 0; height: 100vh; align-self: start; overflow-y: auto; z-index: 30;
   background: var(--surface);
   border-right: 1px solid var(--border);
   display: flex; flex-direction: column; align-items: center; padding: 12px 0; gap: 10px;
@@ -39,6 +40,7 @@ body {
   background: rgba(245, 158, 11, 0.14); color: var(--accent); border-color: rgba(245, 158, 11, 0.35);
 }
 .drawer {
+  position: sticky; top: 0; height: 100vh; align-self: start; overflow-y: auto; z-index: 25;
   background: var(--surface); border-right: 1px solid var(--border); padding: 16px 12px;
   display: flex; flex-direction: column; gap: 6px;
 }
@@ -48,7 +50,14 @@ body {
   border: none; background: transparent; color: var(--text); font-size: 13px; cursor: pointer; text-align: left;
 }
 .nav-item.active, .nav-item:hover { background: rgba(245, 158, 11, 0.12); color: var(--accent); font-weight: 600; }
-.main { padding: 24px; overflow-y: auto; display: flex; flex-direction: column; gap: 20px; }
+.main { min-width: 0; padding: 0 24px 24px 24px; display: flex; flex-direction: column; gap: 20px; }
+.topbar {
+  position: sticky; top: 0; z-index: 20; margin: 0 -24px; padding: 16px 24px;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+}
 .card {
   background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px;
 }

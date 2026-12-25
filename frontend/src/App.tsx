@@ -318,7 +318,7 @@ export const App: React.FC = () => {
 
       {/* 3. Main Workspace */}
       <main className="main">
-        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
+        <header className="topbar">
           <div>
             <h1 style={{ margin: 0, fontSize: 22 }}>Stratum Crypto &amp; Market Intelligence</h1>
             <div style={{ fontSize: 12.5, color: 'var(--muted)', marginTop: 3 }}>
@@ -340,7 +340,7 @@ export const App: React.FC = () => {
             <button className="btn" onClick={loadData} disabled={loading}><RefreshCw size={14} /> Refresh</button>
             <button className="btn btn-primary" onClick={() => runCompare('BTC/USDT')}><Zap size={14} /> Run Live Compare</button>
           </div>
-        </div>
+        </header>
 
         {statusMsg && (
           <div className="card" style={{ padding: '10px 14px', borderColor: 'rgba(56,189,248,0.4)', background: 'rgba(56,189,248,0.08)', fontSize: 12.5 }}>
