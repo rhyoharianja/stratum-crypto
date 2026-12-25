@@ -1,0 +1,6 @@
+[
+  { "email": "admin.crypto@stratum.local", "first_name": "Arif", "last_name": "Maulana", "role": "Crypto Admin", "status": "active" },
+  { "email": "quant.crypto@stratum.local", "first_name": "Kezia", "last_name": "Tanoto", "role": "Quant Analyst", "status": "active" },
+  { "email": "trader.crypto@stratum.local", "first_name": "Bagas", "last_name": "Setiawan", "role": "Trader", "status": "active" },
+  { "email": "viewer.crypto@stratum.local", "first_name": "Dina", "last_name": "Permata", "role": "Viewer", "status": "active" }
+]

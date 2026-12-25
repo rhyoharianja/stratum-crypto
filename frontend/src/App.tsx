@@ -15,6 +15,7 @@ import {
   LogOut,
   Plus,
   Radio,
+  Type,
 } from 'lucide-react';
 
 type TabKey = 'overview' | 'apis' | 'flows' | 'bots';
@@ -31,6 +32,7 @@ export const App: React.FC = () => {
   const [liveStream, setLiveStream] = useState(true);
   const [lastLiveAt, setLastLiveAt] = useState<string>('');
   const [liveSourcesCount, setLiveSourcesCount] = useState<number>(0);
+  const [textSize, setTextSize] = useState<string>(() => localStorage.getItem('stratum_text_size') || '16');
 
   // Login form
   const [email, setEmail] = useState('admin@stratum.local');
@@ -54,6 +56,11 @@ export const App: React.FC = () => {
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
+
+  useEffect(() => {
+    document.documentElement.style.fontSize = `${textSize}px`;
+    localStorage.setItem('stratum_text_size', textSize);
+  }, [textSize]);
 
   const apiFetch = async (url: string, opts: RequestInit = {}) => {
     const res = await fetch(url, {
@@ -88,7 +95,25 @@ export const App: React.FC = () => {
   };
 
   useEffect(() => {
-    apiFetch('/crypto/settings/appearance').then((r) => setAppearance(r.data)).catch(() => {});
+    Promise.all([
+      apiFetch('/crypto/settings/appearance').catch(() => ({ data: {} })),
+      apiFetch('/server/settings').catch(() => ({})),
+    ]).then(([appRes, coreRes]) => {
+      const appCfg = appRes?.data || {};
+      const coreCfg = coreRes?.data || coreRes || {};
+      const merged = {
+        ...appCfg,
+        ...(coreCfg.project_color ? { primary_color: coreCfg.project_color } : {}),
+        ...(coreCfg.login_style ? { login_style: coreCfg.login_style } : {}),
+        ...(coreCfg.login_background ? { login_background: coreCfg.login_background } : {}),
+        ...(coreCfg.project_logo ? { logo_url: coreCfg.project_logo } : {}),
+        ...(coreCfg.login_note ? { login_note: coreCfg.login_note } : {}),
+      };
+      setAppearance(merged);
+      if (merged.primary_color) {
+        document.documentElement.style.setProperty('--accent', merged.primary_color);
+      }
+    });
     if (token) loadData();
   }, [token]);
 
@@ -231,36 +256,71 @@ export const App: React.FC = () => {
   };
 
   if (!token) {
+    const loginStyle = appearance?.login_style || 'right';
+    const brandName = appearance?.brand_name || 'Stratum Crypto & Market Intelligence';
+    const tagline = appearance?.tagline || 'Multi-Source Open API Analytics, Power BI, Auto-Flows & Trading Advisor';
+    const loginBg = appearance?.login_background || 'https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=1920&q=80';
+    const primary = appearance?.primary_color || '#f59e0b';
+    const loginNote = appearance?.login_note || `© ${new Date().getFullYear()} ${brandName}`;
+
+    const coverBlock = (
+      <div
+        style={{
+          backgroundImage: `linear-gradient(135deg, rgba(9,13,22,0.82), rgba(15,23,42,0.58)), url(${loginBg})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          padding: 48,
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'flex-end',
+          minHeight: 320,
+        }}
+      >
+        <h1 style={{ fontSize: '2.1rem', margin: '0 0 10px', color: '#fff' }}>{brandName}</h1>
+        <p style={{ color: '#cbd5e1', maxWidth: 520, lineHeight: 1.6 }}>{tagline}</p>
+      </div>
+    );
+
+    const formBlock = (
+      <div style={{ background: 'var(--surface)', padding: 40, display: 'flex', flexDirection: 'column', justifyContent: 'center', borderLeft: loginStyle === 'right' ? '1px solid var(--border)' : undefined, borderRight: loginStyle === 'left' ? '1px solid var(--border)' : undefined }}>
+        {appearance?.logo_url && <img src={appearance.logo_url} alt={brandName} style={{ maxHeight: 42, objectFit: 'contain', marginBottom: 14, alignSelf: 'flex-start' }} />}
+        <h2 style={{ margin: '0 0 6px' }}>Masuk ke Stratum Crypto</h2>
+        <p style={{ color: 'var(--muted)', fontSize: '0.85rem', margin: '0 0 22px' }}>Gunakan akun Stratum Core Anda.</p>
+        {statusMsg && <div style={{ marginBottom: 12, padding: 10, borderRadius: 8, background: 'rgba(251,113,133,0.15)', color: 'var(--rose)', fontSize: '0.8rem' }}>{statusMsg}</div>}
+        <form onSubmit={handleLogin} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" type="email" required />
+          <input value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Password" type="password" required />
+          <button type="submit" className="btn btn-primary" style={{ justifyContent: 'center', padding: '11px 16px', background: primary, borderColor: primary }}>
+            Masuk ke Portal Crypto
+          </button>
+        </form>
+        <div style={{ marginTop: 18, fontSize: '0.72rem', color: 'var(--muted)' }}>{loginNote}</div>
+      </div>
+    );
+
+    if (loginStyle === 'classic') {
+      return (
+        <div style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', padding: 20, backgroundImage: `linear-gradient(rgba(9,13,22,0.8), rgba(9,13,22,0.88)), url(${loginBg})`, backgroundSize: 'cover', backgroundPosition: 'center' }}>
+          <div style={{ width: '100%', maxWidth: 440, borderRadius: 16, overflow: 'hidden', border: '1px solid var(--border)', boxShadow: '0 24px 60px rgba(0,0,0,0.45)' }}>
+            {formBlock}
+          </div>
+        </div>
+      );
+    }
+
     return (
       <div className="login-wrap">
-        <div
-          style={{
-            backgroundImage: `linear-gradient(135deg, rgba(9,13,22,0.82), rgba(245,158,11,0.18)), url(${appearance?.login_background || ''})`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-            padding: 48,
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'flex-end',
-          }}
-        >
-          <h1 style={{ fontSize: 34, margin: '0 0 10px' }}>{appearance?.brand_name || 'Stratum Crypto'}</h1>
-          <p style={{ color: '#cbd5e1', maxWidth: 520, lineHeight: 1.6 }}>
-            {appearance?.tagline || 'Multi-Source Open API Analytics, Power BI, Auto-Flows & Trading Advisor'}
-          </p>
-        </div>
-        <div style={{ background: 'var(--surface)', padding: 40, display: 'flex', flexDirection: 'column', justifyContent: 'center', borderLeft: '1px solid var(--border)' }}>
-          <h2 style={{ margin: '0 0 6px' }}>Masuk ke Stratum Crypto</h2>
-          <p style={{ color: 'var(--muted)', fontSize: 13, margin: '0 0 22px' }}>Gunakan akun Stratum Core Anda.</p>
-          {statusMsg && <div style={{ marginBottom: 12, padding: 10, borderRadius: 8, background: 'rgba(251,113,133,0.15)', color: 'var(--rose)', fontSize: 12 }}>{statusMsg}</div>}
-          <form onSubmit={handleLogin} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-            <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" type="email" required />
-            <input value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Password" type="password" required />
-            <button type="submit" className="btn btn-primary" style={{ justifyContent: 'center', padding: '11px 16px' }}>
-              Masuk ke Portal Crypto
-            </button>
-          </form>
-        </div>
+        {loginStyle === 'left' ? (
+          <>
+            {formBlock}
+            {coverBlock}
+          </>
+        ) : (
+          <>
+            {coverBlock}
+            {formBlock}
+          </>
+        )}
       </div>
     );
   }
@@ -337,6 +397,20 @@ export const App: React.FC = () => {
             {liveStream && liveSourcesCount > 0 && (
               <span className="badge badge-buy">{liveSourcesCount} API Live</span>
             )}
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 4, border: '1px solid var(--border)', borderRadius: 8, padding: '2px 8px', background: 'var(--surface-2)' }} title="Ukuran Teks">
+              <Type size={13} />
+              <select
+                value={textSize}
+                onChange={(e) => setTextSize(e.target.value)}
+                aria-label="Ukuran Teks"
+                style={{ border: 'none', background: 'transparent', padding: '4px 2px' }}
+              >
+                <option value="14">Teks Kecil</option>
+                <option value="16">Teks Normal</option>
+                <option value="18">Teks Besar</option>
+                <option value="20">Teks Extra</option>
+              </select>
+            </div>
             <button className="btn" onClick={loadData} disabled={loading}><RefreshCw size={14} /> Refresh</button>
             <button className="btn btn-primary" onClick={() => runCompare('BTC/USDT')}><Zap size={14} /> Run Live Compare</button>
           </div>

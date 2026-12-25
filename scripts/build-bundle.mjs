@@ -20,6 +20,8 @@ const readJsonDir = (sub) => {
 const collections = readJsonDir('collections');
 const roles = JSON.parse(fs.readFileSync(path.join(root, 'rbac', 'roles.json'), 'utf8'));
 const policies = JSON.parse(fs.readFileSync(path.join(root, 'rbac', 'policies.json'), 'utf8'));
+const usersPath = path.join(root, 'rbac', 'users.json');
+const users = fs.existsSync(usersPath) ? JSON.parse(fs.readFileSync(usersPath, 'utf8')) : [];
 const sidebar = JSON.parse(fs.readFileSync(path.join(root, 'navigation', 'sidebar.json'), 'utf8'));
 const flows = readJsonDir('flows').flat();
 
@@ -34,7 +36,7 @@ if (fs.existsSync(seedDir)) {
 const manifest = {
   ...appMeta,
   schema: { collections },
-  rbac: { roles, policies },
+  rbac: { roles, policies, users },
   navigation: { sidebar },
   flows,
   seed,

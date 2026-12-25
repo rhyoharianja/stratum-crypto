@@ -194,36 +194,78 @@ async function ensureCryptoPowerBiAndFlows(db: any, log: any): Promise<string | 
       const flowTemplates = [
         {
           name: 'cry-multi-source-sync',
-          description: 'Tarik harga multi-sumber API (Binance, CoinGecko, MT4/Trade4, IDX) secara terjadwal.',
+          description: 'Tarik harga multi-sumber API (Binance, Bybit, OKX, CoinGecko) & sinkronisasi komparasi.',
           trigger: 'schedule',
           options: { cron: '*/5 * * * *', collections: ['cry_data_sources', 'cry_market_ticks'], autoInstalled: true },
+          operations: [
+            { key: 'fetch_external_source', name: 'Fetch External Integration API', type: 'external_integration', position_x: 250, position_y: 160, options: { integration_slug: 'cry-binance-spot' }, resolveKey: 'sync_and_compare' },
+            { key: 'sync_and_compare', name: 'Run Multi-Source Sync & Compare', type: 'app_function', position_x: 250, position_y: 290, options: { fn: 'stratum-crypto:sync_and_compare', params: { asset_symbol: 'BTC/USDT' } }, resolveKey: 'log_sync' },
+            { key: 'log_sync', name: 'Audit Log Market Sync', type: 'log', position_x: 250, position_y: 420, options: { message: 'Multi-source market sync completed' } },
+          ],
         },
         {
           name: 'cry-comparison-and-alert',
           description: 'Hitung Spread, VWAP & Sinyal RSI otomatis saat data tick baru masuk.',
           trigger: 'items.create',
           options: { collections: ['cry_market_ticks'], outputCollections: ['cry_comparisons', 'cry_signals'], autoInstalled: true },
+          operations: [
+            { key: 'evaluate_signals', name: 'Evaluate Spread & RSI Signals', type: 'app_function', position_x: 250, position_y: 160, options: { fn: 'stratum-crypto:evaluate_signals', params: {} }, resolveKey: 'log_signal' },
+            { key: 'log_signal', name: 'Log Signal Evaluation', type: 'log', position_x: 250, position_y: 290, options: { message: 'Spread & signal evaluation completed' } },
+          ],
         },
         {
           name: 'cry-ai-market-digest',
           description: 'Rangkuman analisa pasar harian & saran Bot Advisor via AI Stratum.',
           trigger: 'schedule',
           options: { cron: '0 * * * *', collections: ['cry_comparisons', 'cry_signals', 'cry_bot_strategies'], autoInstalled: true },
+          operations: [
+            { key: 'ai_market_digest', name: 'Generate AI Market Digest', type: 'app_function', position_x: 250, position_y: 160, options: { fn: 'stratum-crypto:ai_market_digest', params: {} }, resolveKey: 'log_digest' },
+            { key: 'log_digest', name: 'Log AI Market Digest', type: 'log', position_x: 250, position_y: 290, options: { message: 'AI market digest generated' } },
+          ],
         },
       ];
+      const hasOpsTable = await db.schema.hasTable('sys_operations');
       for (const ft of flowTemplates) {
-        const exists = await db('sys_flows').where({ name: ft.name }).first();
-        if (!exists) {
+        let existingFlow = await db('sys_flows').where({ name: ft.name }).first();
+        const fid = existingFlow?.id || newUuid();
+        const opKeyMap = new Map<string, string>();
+        for (const op of ft.operations) opKeyMap.set(op.key, newUuid());
+        const rootOpId = opKeyMap.get(ft.operations[0].key) || null;
+
+        if (!existingFlow) {
           await db('sys_flows').insert({
-            id: newUuid(),
+            id: fid,
             name: ft.name,
             description: ft.description,
             status: 'active',
             trigger: ft.trigger,
             options: JSON.stringify(ft.options),
+            operation: rootOpId,
             created_at: new Date(),
             updated_at: new Date(),
           });
+        }
+        if (hasOpsTable) {
+          const existingOps = await db('sys_operations').where({ flow_id: fid });
+          if (existingOps.length === 0) {
+            for (const op of ft.operations) {
+              await db('sys_operations').insert({
+                id: opKeyMap.get(op.key),
+                flow_id: fid,
+                name: op.name,
+                key: op.key,
+                type: op.type,
+                position_x: op.position_x,
+                position_y: op.position_y,
+                options: JSON.stringify(op.options),
+                resolve: op.resolveKey ? opKeyMap.get(op.resolveKey) || null : null,
+                reject: null,
+              });
+            }
+            if (rootOpId && (!existingFlow || !existingFlow.operation)) {
+              await db('sys_flows').where({ id: fid }).update({ operation: rootOpId });
+            }
+          }
         }
       }
     }
@@ -580,6 +622,15 @@ export async function register(ctx: StratumExtensionContext): Promise<void> {
       options: JSON.stringify(opts),
       updated_at: new Date(),
     });
+    if ((await db.schema.hasTable('sys_operations')) && (await db.schema.hasTable('external_integration'))) {
+      const ig = await db('external_integration').where({ id: body.integrationId }).first();
+      const op = await db('sys_operations').where({ flow_id: body.flowId, type: 'external_integration' }).first();
+      if (ig && op) {
+        await db('sys_operations').where({ id: op.id }).update({
+          options: JSON.stringify({ integration_id: ig.id, integration_slug: ig.slug }),
+        });
+      }
+    }
     return reply.send({ ok: true, flowId: body.flowId, integrationId: body.integrationId });
   });
 
