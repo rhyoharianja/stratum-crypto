@@ -1,0 +1,72 @@
+{
+  "collection": "cry_portfolios",
+  "label": "Portofolio & PnL",
+  "icon": "wallet",
+  "note": "Kepemilikan aset, modal rata-rata, dan unrealized PnL.",
+  "primaryKey": "uuid",
+  "fields": [
+    {
+      "field": "asset_symbol",
+      "type": "string",
+      "nullable": false,
+      "unique": false,
+      "note": "",
+      "interface": "input",
+      "options": {}
+    },
+    {
+      "field": "quantity",
+      "type": "float",
+      "nullable": false,
+      "defaultValue": 0,
+      "note": "",
+      "interface": "input",
+      "options": {}
+    },
+    {
+      "field": "avg_buy_price",
+      "type": "float",
+      "nullable": false,
+      "defaultValue": 0,
+      "note": "",
+      "interface": "input",
+      "options": {}
+    },
+    {
+      "field": "current_price",
+      "type": "float",
+      "nullable": false,
+      "defaultValue": 0,
+      "note": "",
+      "interface": "input",
+      "options": {}
+    },
+    {
+      "field": "current_value",
+      "type": "float",
+      "nullable": false,
+      "defaultValue": 0,
+      "note": "",
+      "interface": "input",
+      "options": {}
+    },
+    {
+      "field": "pnl_pct",
+      "type": "float",
+      "nullable": false,
+      "defaultValue": 0,
+      "note": "",
+      "interface": "input",
+      "options": {}
+    },
+    {
+      "field": "owner_id",
+      "type": "string",
+      "nullable": true,
+      "unique": false,
+      "note": "",
+      "interface": "input",
+      "options": {}
+    }
+  ]
+}

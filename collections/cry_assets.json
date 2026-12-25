@@ -1,0 +1,66 @@
+{
+  "collection": "cry_assets",
+  "label": "Watchlist & Aset Pasar",
+  "icon": "coins",
+  "note": "Daftar aset Crypto, Forex/MT4 (Trade4), dan Saham (IDX/Global).",
+  "primaryKey": "uuid",
+  "fields": [
+    {
+      "field": "symbol",
+      "type": "string",
+      "nullable": false,
+      "unique": true,
+      "note": "",
+      "interface": "input",
+      "options": {}
+    },
+    {
+      "field": "name",
+      "type": "string",
+      "nullable": false,
+      "unique": false,
+      "note": "",
+      "interface": "input",
+      "options": {}
+    },
+    {
+      "field": "asset_class",
+      "type": "string",
+      "nullable": false,
+      "unique": false,
+      "note": "",
+      "interface": "input",
+      "options": {},
+      "defaultValue": "crypto"
+    },
+    {
+      "field": "base_currency",
+      "type": "string",
+      "nullable": false,
+      "unique": false,
+      "note": "",
+      "interface": "input",
+      "options": {},
+      "defaultValue": "BTC"
+    },
+    {
+      "field": "quote_currency",
+      "type": "string",
+      "nullable": false,
+      "unique": false,
+      "note": "",
+      "interface": "input",
+      "options": {},
+      "defaultValue": "USDT"
+    },
+    {
+      "field": "is_active",
+      "type": "boolean",
+      "nullable": false,
+      "defaultValue": true,
+      "note": "",
+      "interface": "boolean",
+      "options": {}
+    }
+  ]
+}

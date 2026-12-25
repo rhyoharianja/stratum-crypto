@@ -1,0 +1,131 @@
+{
+  "collection": "cry_bot_strategies",
+  "label": "Strategi Auto-Bot & Advisor",
+  "icon": "bot",
+  "note": "Konfigurasi bot pembelian, auto-select aset, & saran terjadwal per user/session.",
+  "primaryKey": "uuid",
+  "fields": [
+    {
+      "field": "session_name",
+      "type": "string",
+      "nullable": false,
+      "unique": false,
+      "note": "",
+      "interface": "input",
+      "options": {}
+    },
+    {
+      "field": "owner_id",
+      "type": "string",
+      "nullable": true,
+      "unique": false,
+      "note": "",
+      "interface": "input",
+      "options": {}
+    },
+    {
+      "field": "mode",
+      "type": "string",
+      "nullable": false,
+      "unique": false,
+      "note": "",
+      "interface": "input",
+      "options": {},
+      "defaultValue": "paper_trading"
+    },
+    {
+      "field": "interval_cron",
+      "type": "string",
+      "nullable": false,
+      "unique": false,
+      "note": "",
+      "interface": "input",
+      "options": {},
+      "defaultValue": "15m"
+    },
+    {
+      "field": "asset_selection",
+      "type": "string",
+      "nullable": false,
+      "unique": false,
+      "note": "",
+      "interface": "input",
+      "options": {},
+      "defaultValue": "auto_select"
+    },
+    {
+      "field": "target_assets",
+      "type": "string",
+      "nullable": true,
+      "unique": false,
+      "note": "",
+      "interface": "input",
+      "options": {},
+      "defaultValue": "BTC/USDT,ETH/USDT,SOL/USDT"
+    },
+    {
+      "field": "risk_profile",
+      "type": "string",
+      "nullable": false,
+      "unique": false,
+      "note": "",
+      "interface": "input",
+      "options": {},
+      "defaultValue": "moderate"
+    },
+    {
+      "field": "max_budget_per_trade",
+      "type": "float",
+      "nullable": false,
+      "defaultValue": 100,
+      "note": "",
+      "interface": "input",
+      "options": {}
+    },
+    {
+      "field": "take_profit_pct",
+      "type": "float",
+      "nullable": false,
+      "defaultValue": 8,
+      "note": "",
+      "interface": "input",
+      "options": {}
+    },
+    {
+      "field": "stop_loss_pct",
+      "type": "float",
+      "nullable": false,
+      "defaultValue": 4,
+      "note": "",
+      "interface": "input",
+      "options": {}
+    },
+    {
+      "field": "daily_loss_limit_pct",
+      "type": "float",
+      "nullable": false,
+      "defaultValue": 10,
+      "note": "",
+      "interface": "input",
+      "options": {}
+    },
+    {
+      "field": "broker_integration_id",
+      "type": "string",
+      "nullable": true,
+      "unique": false,
+      "note": "",
+      "interface": "input",
+      "options": {}
+    },
+    {
+      "field": "is_active",
+      "type": "boolean",
+      "nullable": false,
+      "defaultValue": true,
+      "note": "",
+      "interface": "boolean",
+      "options": {}
+    }
+  ]
+}

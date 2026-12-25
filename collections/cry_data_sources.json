@@ -1,0 +1,102 @@
+{
+  "collection": "cry_data_sources",
+  "label": "Binding Sumber Data API",
+  "icon": "plug",
+  "note": "Menghubungkan aset dengan beberapa External Integration API untuk komparasi.",
+  "primaryKey": "uuid",
+  "fields": [
+    {
+      "field": "asset_symbol",
+      "type": "string",
+      "nullable": false,
+      "unique": false,
+      "note": "",
+      "interface": "input",
+      "options": {}
+    },
+    {
+      "field": "integration_id",
+      "type": "string",
+      "nullable": true,
+      "unique": false,
+      "note": "",
+      "interface": "input",
+      "options": {}
+    },
+    {
+      "field": "provider_name",
+      "type": "string",
+      "nullable": false,
+      "unique": false,
+      "note": "",
+      "interface": "input",
+      "options": {}
+    },
+    {
+      "field": "provider_category",
+      "type": "string",
+      "nullable": false,
+      "unique": false,
+      "note": "",
+      "interface": "input",
+      "options": {},
+      "defaultValue": "crypto_exchange"
+    },
+    {
+      "field": "endpoint_url",
+      "type": "string",
+      "nullable": false,
+      "unique": false,
+      "note": "",
+      "interface": "input",
+      "options": {}
+    },
+    {
+      "field": "price_path",
+      "type": "string",
+      "nullable": false,
+      "unique": false,
+      "note": "",
+      "interface": "input",
+      "options": {},
+      "defaultValue": "price"
+    },
+    {
+      "field": "volume_path",
+      "type": "string",
+      "nullable": true,
+      "unique": false,
+      "note": "",
+      "interface": "input",
+      "options": {},
+      "defaultValue": "volume"
+    },
+    {
+      "field": "weight",
+      "type": "float",
+      "nullable": false,
+      "defaultValue": 1,
+      "note": "",
+      "interface": "input",
+      "options": {}
+    },
+    {
+      "field": "is_primary",
+      "type": "boolean",
+      "nullable": false,
+      "defaultValue": false,
+      "note": "",
+      "interface": "boolean",
+      "options": {}
+    },
+    {
+      "field": "is_active",
+      "type": "boolean",
+      "nullable": false,
+      "defaultValue": true,
+      "note": "",
+      "interface": "boolean",
+      "options": {}
+    }
+  ]
+}

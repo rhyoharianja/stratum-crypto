@@ -1,0 +1,11 @@
+[
+  { "label": "Portal Crypto (/crypto/)", "target_type": "url", "target_ref": "/crypto/", "sort": 1 },
+  { "label": "Matriks Komparasi", "target_type": "collection", "target_ref": "cry_comparisons", "default_view": "table", "sort": 2 },
+  { "label": "Watchlist & Aset", "target_type": "collection", "target_ref": "cry_assets", "default_view": "table", "sort": 3 },
+  { "label": "Open API & Binder", "target_type": "collection", "target_ref": "cry_data_sources", "default_view": "table", "sort": 4 },
+  { "label": "Live Market Ticks", "target_type": "collection", "target_ref": "cry_market_ticks", "default_view": "table", "sort": 5 },
+  { "label": "Sinyal & Arbitrase", "target_type": "collection", "target_ref": "cry_signals", "default_view": "table", "sort": 6 },
+  { "label": "Portofolio & PnL", "target_type": "collection", "target_ref": "cry_portfolios", "default_view": "table", "sort": 7 },
+  { "label": "Auto-Bot & Advisor", "target_type": "collection", "target_ref": "cry_bot_strategies", "default_view": "table", "sort": 8 },
+  { "label": "Order & Approval Log", "target_type": "collection", "target_ref": "cry_bot_orders", "default_view": "table", "sort": 9 }
+]

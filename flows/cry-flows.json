@@ -1,0 +1,47 @@
+[
+  {
+    "name": "cry-multi-source-sync",
+    "description": "Flow otomatis menarik harga dari seluruh External Integration API yang diikat ke aset Crypto/MT4/Saham.",
+    "status": "active",
+    "trigger": "schedule",
+    "options": {
+      "cron": "*/5 * * * *",
+      "collections": [
+        "cry_data_sources",
+        "cry_market_ticks"
+      ],
+      "autoInstalled": true
+    }
+  },
+  {
+    "name": "cry-comparison-and-alert",
+    "description": "Menghitung Spread/Arbitrase, VWAP, & RSI otomatis setiap ada tick baru di cry_market_ticks.",
+    "status": "active",
+    "trigger": "items.create",
+    "options": {
+      "collections": [
+        "cry_market_ticks"
+      ],
+      "outputCollections": [
+        "cry_comparisons",
+        "cry_signals"
+      ],
+      "autoInstalled": true
+    }
+  },
+  {
+    "name": "cry-ai-market-digest",
+    "description": "Mengirim ringkasan komparasi multi-exchange & sinyal ke AI Stratum + Bot Advisor per session.",
+    "status": "active",
+    "trigger": "schedule",
+    "options": {
+      "cron": "0 * * * *",
+      "collections": [
+        "cry_comparisons",
+        "cry_signals",
+        "cry_bot_strategies"
+      ],
+      "autoInstalled": true
+    }
+  }
+]

@@ -1,0 +1,90 @@
+[
+  {
+    "asset_symbol": "BTC/USDT",
+    "provider_name": "Binance Public API",
+    "provider_category": "crypto_exchange",
+    "endpoint_url": "https://api.binance.com/api/v3/ticker/24hr?symbol=BTCUSDT",
+    "price_path": "lastPrice",
+    "volume_path": "quoteVolume",
+    "weight": 1.5,
+    "is_primary": true,
+    "is_active": true
+  },
+  {
+    "asset_symbol": "BTC/USDT",
+    "provider_name": "Bybit Public API",
+    "provider_category": "crypto_exchange",
+    "endpoint_url": "https://api.bybit.com/v5/market/tickers?category=spot&symbol=BTCUSDT",
+    "price_path": "result.list[0].lastPrice",
+    "volume_path": "result.list[0].turnover24h",
+    "weight": 1.2,
+    "is_primary": false,
+    "is_active": true
+  },
+  {
+    "asset_symbol": "BTC/USDT",
+    "provider_name": "OKX Public API",
+    "provider_category": "crypto_exchange",
+    "endpoint_url": "https://www.okx.com/api/v5/market/ticker?instId=BTC-USDT",
+    "price_path": "data[0].last",
+    "volume_path": "data[0].volCcy24h",
+    "weight": 1.2,
+    "is_primary": false,
+    "is_active": true
+  },
+  {
+    "asset_symbol": "BTC/USDT",
+    "provider_name": "CoinGecko API",
+    "provider_category": "crypto_aggregator",
+    "endpoint_url": "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd",
+    "price_path": "bitcoin.usd",
+    "volume_path": "",
+    "weight": 1,
+    "is_primary": false,
+    "is_active": true
+  },
+  {
+    "asset_symbol": "ETH/USDT",
+    "provider_name": "Binance Public API",
+    "provider_category": "crypto_exchange",
+    "endpoint_url": "https://api.binance.com/api/v3/ticker/24hr?symbol=ETHUSDT",
+    "price_path": "lastPrice",
+    "volume_path": "quoteVolume",
+    "weight": 1.5,
+    "is_primary": true,
+    "is_active": true
+  },
+  {
+    "asset_symbol": "ETH/USDT",
+    "provider_name": "Kraken Public API",
+    "provider_category": "crypto_exchange",
+    "endpoint_url": "https://api.kraken.com/0/public/Ticker?pair=ETHUSD",
+    "price_path": "result.XETHZUSD.c[0]",
+    "volume_path": "result.XETHZUSD.v[1]",
+    "weight": 1.1,
+    "is_primary": false,
+    "is_active": true
+  },
+  {
+    "asset_symbol": "XAU/USD",
+    "provider_name": "MetaTrader 4 (Trade4 Bridge)",
+    "provider_category": "trading_broker",
+    "endpoint_url": "https://bridge.example.local/mt4/tick?symbol=XAUUSD",
+    "price_path": "bid",
+    "volume_path": "",
+    "weight": 1,
+    "is_primary": true,
+    "is_active": true
+  },
+  {
+    "asset_symbol": "BBCA.JK",
+    "provider_name": "Invezgo IDX API",
+    "provider_category": "stock_idx",
+    "endpoint_url": "https://api.invezgo.com/v1/idx/quote/BBCA",
+    "price_path": "close",
+    "volume_path": "volume",
+    "weight": 1,
+    "is_primary": true,
+    "is_active": true
+  }
+]

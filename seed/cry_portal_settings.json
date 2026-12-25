@@ -1,0 +1,12 @@
+[
+  {
+    "brand_name": "Stratum Crypto & Market Intelligence",
+    "tagline": "Multi-Source Open API Analytics, Power BI, Auto-Flows & Trading Advisor",
+    "logo_url": "",
+    "primary_color": "#f59e0b",
+    "default_theme": "dark",
+    "login_style": "right",
+    "login_background": "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=1920&q=80",
+    "login_note": "Dilindungi Kebijakan RBAC Stratum Core & Enkripsi AES-256-GCM."
+  }
+]

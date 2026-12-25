@@ -1,0 +1,81 @@
+{
+  "collection": "cry_market_ticks",
+  "label": "Market Ticks Multi-Sumber",
+  "icon": "activity",
+  "note": "Snapshot harga real-time ternormalisasi dari tiap sumber Open API.",
+  "primaryKey": "uuid",
+  "fields": [
+    {
+      "field": "asset_symbol",
+      "type": "string",
+      "nullable": false,
+      "unique": false,
+      "note": "",
+      "interface": "input",
+      "options": {}
+    },
+    {
+      "field": "provider_name",
+      "type": "string",
+      "nullable": false,
+      "unique": false,
+      "note": "",
+      "interface": "input",
+      "options": {}
+    },
+    {
+      "field": "price",
+      "type": "float",
+      "nullable": false,
+      "defaultValue": 0,
+      "note": "",
+      "interface": "input",
+      "options": {}
+    },
+    {
+      "field": "volume_24h",
+      "type": "float",
+      "nullable": true,
+      "defaultValue": 0,
+      "note": "",
+      "interface": "input",
+      "options": {}
+    },
+    {
+      "field": "bid",
+      "type": "float",
+      "nullable": true,
+      "defaultValue": 0,
+      "note": "",
+      "interface": "input",
+      "options": {}
+    },
+    {
+      "field": "ask",
+      "type": "float",
+      "nullable": true,
+      "defaultValue": 0,
+      "note": "",
+      "interface": "input",
+      "options": {}
+    },
+    {
+      "field": "change_24h_pct",
+      "type": "float",
+      "nullable": true,
+      "defaultValue": 0,
+      "note": "",
+      "interface": "input",
+      "options": {}
+    },
+    {
+      "field": "fetched_at",
+      "type": "string",
+      "nullable": false,
+      "unique": false,
+      "note": "",
+      "interface": "input",
+      "options": {}
+    }
+  ]
+}

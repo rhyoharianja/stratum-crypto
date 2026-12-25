@@ -1,0 +1,92 @@
+[
+  {
+    "asset_symbol": "BTC/USDT",
+    "provider_name": "Binance Public API",
+    "price": 96420.5,
+    "volume_24h": 2450000000,
+    "bid": 96418,
+    "ask": 96422,
+    "change_24h_pct": 2.34,
+    "fetched_at": "2026-12-24T17:00:00Z"
+  },
+  {
+    "asset_symbol": "BTC/USDT",
+    "provider_name": "Bybit Public API",
+    "price": 96510,
+    "volume_24h": 1820000000,
+    "bid": 96505,
+    "ask": 96514,
+    "change_24h_pct": 2.41,
+    "fetched_at": "2026-12-24T17:00:00Z"
+  },
+  {
+    "asset_symbol": "BTC/USDT",
+    "provider_name": "OKX Public API",
+    "price": 96385,
+    "volume_24h": 1640000000,
+    "bid": 96382,
+    "ask": 96389,
+    "change_24h_pct": 2.28,
+    "fetched_at": "2026-12-24T17:00:00Z"
+  },
+  {
+    "asset_symbol": "BTC/USDT",
+    "provider_name": "CoinGecko API",
+    "price": 96440,
+    "volume_24h": 41200000000,
+    "bid": 96440,
+    "ask": 96440,
+    "change_24h_pct": 2.35,
+    "fetched_at": "2026-12-24T17:00:00Z"
+  },
+  {
+    "asset_symbol": "ETH/USDT",
+    "provider_name": "Binance Public API",
+    "price": 3412.8,
+    "volume_24h": 980000000,
+    "bid": 3412,
+    "ask": 3413.5,
+    "change_24h_pct": 1.82,
+    "fetched_at": "2026-12-24T17:00:00Z"
+  },
+  {
+    "asset_symbol": "ETH/USDT",
+    "provider_name": "Kraken Public API",
+    "price": 3421.4,
+    "volume_24h": 310000000,
+    "bid": 3420.8,
+    "ask": 3422,
+    "change_24h_pct": 1.95,
+    "fetched_at": "2026-12-24T17:00:00Z"
+  },
+  {
+    "asset_symbol": "SOL/USDT",
+    "provider_name": "Binance Public API",
+    "price": 194.2,
+    "volume_24h": 540000000,
+    "bid": 194.1,
+    "ask": 194.3,
+    "change_24h_pct": 4.12,
+    "fetched_at": "2026-12-24T17:00:00Z"
+  },
+  {
+    "asset_symbol": "XAU/USD",
+    "provider_name": "MetaTrader 4 (Trade4 Bridge)",
+    "price": 2642.5,
+    "volume_24h": 120000,
+    "bid": 2642.1,
+    "ask": 2642.9,
+    "change_24h_pct": 0.45,
+    "fetched_at": "2026-12-24T17:00:00Z"
+  },
+  {
+    "asset_symbol": "BBCA.JK",
+    "provider_name": "Invezgo IDX API",
+    "price": 9850,
+    "volume_24h": 82500000,
+    "bid": 9825,
+    "ask": 9850,
+    "change_24h_pct": 1.03,
+    "fetched_at": "2026-12-24T17:00:00Z"
+  }
+]

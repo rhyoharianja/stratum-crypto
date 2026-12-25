@@ -1,0 +1,677 @@
+[
+  {
+    "role": "Crypto Admin",
+    "collection": "cry_assets",
+    "action": "create",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Crypto Admin",
+    "collection": "cry_assets",
+    "action": "read",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Crypto Admin",
+    "collection": "cry_assets",
+    "action": "update",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Crypto Admin",
+    "collection": "cry_assets",
+    "action": "delete",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Crypto Admin",
+    "collection": "cry_data_sources",
+    "action": "create",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Crypto Admin",
+    "collection": "cry_data_sources",
+    "action": "read",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Crypto Admin",
+    "collection": "cry_data_sources",
+    "action": "update",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Crypto Admin",
+    "collection": "cry_data_sources",
+    "action": "delete",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Crypto Admin",
+    "collection": "cry_market_ticks",
+    "action": "create",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Crypto Admin",
+    "collection": "cry_market_ticks",
+    "action": "read",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Crypto Admin",
+    "collection": "cry_market_ticks",
+    "action": "update",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Crypto Admin",
+    "collection": "cry_market_ticks",
+    "action": "delete",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Crypto Admin",
+    "collection": "cry_ohlcv",
+    "action": "create",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Crypto Admin",
+    "collection": "cry_ohlcv",
+    "action": "read",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Crypto Admin",
+    "collection": "cry_ohlcv",
+    "action": "update",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Crypto Admin",
+    "collection": "cry_ohlcv",
+    "action": "delete",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Crypto Admin",
+    "collection": "cry_comparisons",
+    "action": "create",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Crypto Admin",
+    "collection": "cry_comparisons",
+    "action": "read",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Crypto Admin",
+    "collection": "cry_comparisons",
+    "action": "update",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Crypto Admin",
+    "collection": "cry_comparisons",
+    "action": "delete",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Crypto Admin",
+    "collection": "cry_signals",
+    "action": "create",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Crypto Admin",
+    "collection": "cry_signals",
+    "action": "read",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Crypto Admin",
+    "collection": "cry_signals",
+    "action": "update",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Crypto Admin",
+    "collection": "cry_signals",
+    "action": "delete",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Crypto Admin",
+    "collection": "cry_portfolios",
+    "action": "create",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Crypto Admin",
+    "collection": "cry_portfolios",
+    "action": "read",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Crypto Admin",
+    "collection": "cry_portfolios",
+    "action": "update",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Crypto Admin",
+    "collection": "cry_portfolios",
+    "action": "delete",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Crypto Admin",
+    "collection": "cry_bot_strategies",
+    "action": "create",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Crypto Admin",
+    "collection": "cry_bot_strategies",
+    "action": "read",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Crypto Admin",
+    "collection": "cry_bot_strategies",
+    "action": "update",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Crypto Admin",
+    "collection": "cry_bot_strategies",
+    "action": "delete",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Crypto Admin",
+    "collection": "cry_bot_orders",
+    "action": "create",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Crypto Admin",
+    "collection": "cry_bot_orders",
+    "action": "read",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Crypto Admin",
+    "collection": "cry_bot_orders",
+    "action": "update",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Crypto Admin",
+    "collection": "cry_bot_orders",
+    "action": "delete",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Crypto Admin",
+    "collection": "cry_portal_settings",
+    "action": "create",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Crypto Admin",
+    "collection": "cry_portal_settings",
+    "action": "read",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Crypto Admin",
+    "collection": "cry_portal_settings",
+    "action": "update",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Crypto Admin",
+    "collection": "cry_portal_settings",
+    "action": "delete",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Quant Analyst",
+    "collection": "cry_assets",
+    "action": "create",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Quant Analyst",
+    "collection": "cry_assets",
+    "action": "read",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Quant Analyst",
+    "collection": "cry_assets",
+    "action": "update",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Quant Analyst",
+    "collection": "cry_data_sources",
+    "action": "create",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Quant Analyst",
+    "collection": "cry_data_sources",
+    "action": "read",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Quant Analyst",
+    "collection": "cry_data_sources",
+    "action": "update",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Quant Analyst",
+    "collection": "cry_market_ticks",
+    "action": "create",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Quant Analyst",
+    "collection": "cry_market_ticks",
+    "action": "read",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Quant Analyst",
+    "collection": "cry_market_ticks",
+    "action": "update",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Quant Analyst",
+    "collection": "cry_ohlcv",
+    "action": "create",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Quant Analyst",
+    "collection": "cry_ohlcv",
+    "action": "read",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Quant Analyst",
+    "collection": "cry_ohlcv",
+    "action": "update",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Quant Analyst",
+    "collection": "cry_comparisons",
+    "action": "create",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Quant Analyst",
+    "collection": "cry_comparisons",
+    "action": "read",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Quant Analyst",
+    "collection": "cry_comparisons",
+    "action": "update",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Quant Analyst",
+    "collection": "cry_signals",
+    "action": "create",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Quant Analyst",
+    "collection": "cry_signals",
+    "action": "read",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Quant Analyst",
+    "collection": "cry_signals",
+    "action": "update",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Trader",
+    "collection": "cry_portfolios",
+    "action": "create",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Trader",
+    "collection": "cry_portfolios",
+    "action": "read",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Trader",
+    "collection": "cry_portfolios",
+    "action": "update",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Trader",
+    "collection": "cry_bot_strategies",
+    "action": "create",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Trader",
+    "collection": "cry_bot_strategies",
+    "action": "read",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Trader",
+    "collection": "cry_bot_strategies",
+    "action": "update",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Trader",
+    "collection": "cry_bot_orders",
+    "action": "create",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Trader",
+    "collection": "cry_bot_orders",
+    "action": "read",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Trader",
+    "collection": "cry_bot_orders",
+    "action": "update",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Trader",
+    "collection": "cry_assets",
+    "action": "read",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Viewer",
+    "collection": "cry_assets",
+    "action": "read",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Trader",
+    "collection": "cry_comparisons",
+    "action": "read",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Viewer",
+    "collection": "cry_comparisons",
+    "action": "read",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Trader",
+    "collection": "cry_signals",
+    "action": "read",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Viewer",
+    "collection": "cry_signals",
+    "action": "read",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Trader",
+    "collection": "cry_market_ticks",
+    "action": "read",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  },
+  {
+    "role": "Viewer",
+    "collection": "cry_market_ticks",
+    "action": "read",
+    "permissions": {},
+    "fields": [
+      "*"
+    ]
+  }
+]

@@ -1,0 +1,90 @@
+{
+  "collection": "cry_portal_settings",
+  "label": "Pengaturan Portal & Login",
+  "icon": "settings",
+  "note": "Konfigurasi branding, tema, dan halaman login Stratum Crypto.",
+  "primaryKey": "uuid",
+  "singleton": true,
+  "fields": [
+    {
+      "field": "brand_name",
+      "type": "string",
+      "nullable": false,
+      "unique": false,
+      "note": "",
+      "interface": "input",
+      "options": {},
+      "defaultValue": "Stratum Crypto & Market Intelligence"
+    },
+    {
+      "field": "tagline",
+      "type": "string",
+      "nullable": true,
+      "unique": false,
+      "note": "",
+      "interface": "input",
+      "options": {},
+      "defaultValue": "Multi-Source Open API Analytics, Power BI, Auto-Flows & Trading Advisor"
+    },
+    {
+      "field": "logo_url",
+      "type": "string",
+      "nullable": true,
+      "unique": false,
+      "note": "",
+      "interface": "input",
+      "options": {},
+      "defaultValue": ""
+    },
+    {
+      "field": "primary_color",
+      "type": "string",
+      "nullable": false,
+      "unique": false,
+      "note": "",
+      "interface": "input",
+      "options": {},
+      "defaultValue": "#f59e0b"
+    },
+    {
+      "field": "default_theme",
+      "type": "string",
+      "nullable": false,
+      "unique": false,
+      "note": "",
+      "interface": "input",
+      "options": {},
+      "defaultValue": "dark"
+    },
+    {
+      "field": "login_style",
+      "type": "string",
+      "nullable": false,
+      "unique": false,
+      "note": "",
+      "interface": "input",
+      "options": {},
+      "defaultValue": "right"
+    },
+    {
+      "field": "login_background",
+      "type": "string",
+      "nullable": true,
+      "unique": false,
+      "note": "",
+      "interface": "input",
+      "options": {},
+      "defaultValue": "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=1920&q=80"
+    },
+    {
+      "field": "login_note",
+      "type": "string",
+      "nullable": true,
+      "unique": false,
+      "note": "",
+      "interface": "input",
+      "options": {},
+      "defaultValue": "Dilindungi Kebijakan RBAC Stratum Core & Enkripsi AES-256-GCM."
+    }
+  ]
+}

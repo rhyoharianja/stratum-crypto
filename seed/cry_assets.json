@@ -1,0 +1,42 @@
+[
+  {
+    "symbol": "BTC/USDT",
+    "name": "Bitcoin",
+    "asset_class": "crypto",
+    "base_currency": "BTC",
+    "quote_currency": "USDT",
+    "is_active": true
+  },
+  {
+    "symbol": "ETH/USDT",
+    "name": "Ethereum",
+    "asset_class": "crypto",
+    "base_currency": "ETH",
+    "quote_currency": "USDT",
+    "is_active": true
+  },
+  {
+    "symbol": "SOL/USDT",
+    "name": "Solana",
+    "asset_class": "crypto",
+    "base_currency": "SOL",
+    "quote_currency": "USDT",
+    "is_active": true
+  },
+  {
+    "symbol": "XAU/USD",
+    "name": "Gold Spot (MT4/Trade4)",
+    "asset_class": "forex",
+    "base_currency": "XAU",
+    "quote_currency": "USD",
+    "is_active": true
+  },
+  {
+    "symbol": "BBCA.JK",
+    "name": "Bank Central Asia Tbk (IDX)",
+    "asset_class": "stock",
+    "base_currency": "BBCA",
+    "quote_currency": "IDR",
+    "is_active": true
+  }
+]

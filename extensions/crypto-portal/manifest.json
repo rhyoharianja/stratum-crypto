@@ -1,0 +1,11 @@
+{
+  "id": "crypto-portal",
+  "name": "Stratum Crypto & Market Intelligence Portal",
+  "version": "1.0.0",
+  "description": "Menyajikan Portal Crypto (/crypto/), Multi-Source Open API Binder, Auto-Install Power BI Stratum Crypto Dashboard, Auto-Flows & Per-User Bot Advisor.",
+  "appId": "stratum-crypto",
+  "enabled": true,
+  "targets": ["api"],
+  "routePrefixes": ["/crypto"],
+  "apiEntry": "dist/api/index.js"
+}

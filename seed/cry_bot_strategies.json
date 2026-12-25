@@ -1,0 +1,32 @@
+[
+  {
+    "session_name": "DCA & Screener Harian (Paper)",
+    "owner_id": "admin",
+    "mode": "paper_trading",
+    "interval_cron": "15m",
+    "asset_selection": "auto_select",
+    "target_assets": "BTC/USDT,ETH/USDT,SOL/USDT",
+    "risk_profile": "moderate",
+    "max_budget_per_trade": 250,
+    "take_profit_pct": 8,
+    "stop_loss_pct": 4,
+    "daily_loss_limit_pct": 10,
+    "broker_integration_id": "binance-paper",
+    "is_active": true
+  },
+  {
+    "session_name": "Advisor Saham & Gold (Semi-Auto)",
+    "owner_id": "admin",
+    "mode": "semi_auto",
+    "interval_cron": "1h",
+    "asset_selection": "manual",
+    "target_assets": "XAU/USD,BBCA.JK",
+    "risk_profile": "conservative",
+    "max_budget_per_trade": 500,
+    "take_profit_pct": 5,
+    "stop_loss_pct": 2.5,
+    "daily_loss_limit_pct": 5,
+    "broker_integration_id": "mt4-trade4",
+    "is_active": true
+  }
+]

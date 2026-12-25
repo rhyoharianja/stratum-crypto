@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Crypto Admin",
+    "admin_access": false,
+    "description": "Administrator penuh Stratum Crypto, sumber API & bot."
+  },
+  {
+    "name": "Quant Analyst",
+    "admin_access": false,
+    "description": "Analis kuantitatif: kelola sumber API, komparasi, sinyal & Power BI."
+  },
+  {
+    "name": "Trader",
+    "admin_access": false,
+    "description": "Trader: kelola portofolio, strategi bot & eksekusi order."
+  },
+  {
+    "name": "Viewer",
+    "admin_access": false,
+    "description": "Pengamat: baca watchlist, komparasi & sinyal pasar."
+  }
+]

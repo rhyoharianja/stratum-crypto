@@ -1,0 +1,99 @@
+{
+  "collection": "cry_comparisons",
+  "label": "Matriks Komparasi & Arbitrase",
+  "icon": "git-compare",
+  "note": "Hasil komparasi lintas sumber API (Min, Max, Median, VWAP, Spread %).",
+  "primaryKey": "uuid",
+  "fields": [
+    {
+      "field": "asset_symbol",
+      "type": "string",
+      "nullable": false,
+      "unique": false,
+      "note": "",
+      "interface": "input",
+      "options": {}
+    },
+    {
+      "field": "sources_count",
+      "type": "integer",
+      "nullable": false,
+      "defaultValue": 0,
+      "note": "",
+      "interface": "input",
+      "options": {}
+    },
+    {
+      "field": "min_price",
+      "type": "float",
+      "nullable": false,
+      "defaultValue": 0,
+      "note": "",
+      "interface": "input",
+      "options": {}
+    },
+    {
+      "field": "max_price",
+      "type": "float",
+      "nullable": false,
+      "defaultValue": 0,
+      "note": "",
+      "interface": "input",
+      "options": {}
+    },
+    {
+      "field": "median_price",
+      "type": "float",
+      "nullable": false,
+      "defaultValue": 0,
+      "note": "",
+      "interface": "input",
+      "options": {}
+    },
+    {
+      "field": "vwap_price",
+      "type": "float",
+      "nullable": false,
+      "defaultValue": 0,
+      "note": "",
+      "interface": "input",
+      "options": {}
+    },
+    {
+      "field": "spread_pct",
+      "type": "float",
+      "nullable": false,
+      "defaultValue": 0,
+      "note": "",
+      "interface": "input",
+      "options": {}
+    },
+    {
+      "field": "best_buy_source",
+      "type": "string",
+      "nullable": false,
+      "unique": false,
+      "note": "",
+      "interface": "input",
+      "options": {}
+    },
+    {
+      "field": "best_sell_source",
+      "type": "string",
+      "nullable": false,
+      "unique": false,
+      "note": "",
+      "interface": "input",
+      "options": {}
+    },
+    {
+      "field": "calculated_at",
+      "type": "string",
+      "nullable": false,
+      "unique": false,
+      "note": "",
+      "interface": "input",
+      "options": {}
+    }
+  ]
+}

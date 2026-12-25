@@ -1,0 +1,28 @@
+[
+  {
+    "strategy_id": "dca-screener",
+    "owner_id": "admin",
+    "asset_symbol": "SOL/USDT",
+    "action": "BUY",
+    "execution_mode": "paper_trading",
+    "price": 194.2,
+    "quantity": 1.28,
+    "ai_reasoning": "Auto-Screener memilih SOL/USDT (Skor 82, RSI 31.4, volume +4.12%).",
+    "approval_status": "executed",
+    "broker_order_id": "PAPER-SOL-001",
+    "executed_at": "2026-12-24T17:00:00Z"
+  },
+  {
+    "strategy_id": "advisor-gold",
+    "owner_id": "admin",
+    "asset_symbol": "XAU/USD",
+    "action": "BUY",
+    "execution_mode": "semi_auto",
+    "price": 2642.5,
+    "quantity": 0.1,
+    "ai_reasoning": "Gold stabil di atas support MT4 ($2,642.50). Menunggu konfirmasi user.",
+    "approval_status": "pending",
+    "broker_order_id": "",
+    "executed_at": "2026-12-24T17:00:00Z"
+  }
+]

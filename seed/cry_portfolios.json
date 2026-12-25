@@ -1,0 +1,29 @@
+[
+  {
+    "asset_symbol": "BTC/USDT",
+    "quantity": 0.35,
+    "avg_buy_price": 84200,
+    "current_price": 96430.25,
+    "current_value": 33750.59,
+    "pnl_pct": 14.53,
+    "owner_id": "admin"
+  },
+  {
+    "asset_symbol": "ETH/USDT",
+    "quantity": 4.5,
+    "avg_buy_price": 3100,
+    "current_price": 3417.1,
+    "current_value": 15376.95,
+    "pnl_pct": 10.23,
+    "owner_id": "admin"
+  },
+  {
+    "asset_symbol": "SOL/USDT",
+    "quantity": 45,
+    "avg_buy_price": 162,
+    "current_price": 194.2,
+    "current_value": 8739,
+    "pnl_pct": 19.88,
+    "owner_id": "admin"
+  }
+]

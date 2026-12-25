@@ -1,0 +1,83 @@
+{
+  "collection": "cry_signals",
+  "label": "Sinyal Teknikal & Anomali",
+  "icon": "zap",
+  "note": "Sinyal BUY/SELL/HOLD/ARBITRAGE dari Market Engine & AI Stratum.",
+  "primaryKey": "uuid",
+  "fields": [
+    {
+      "field": "asset_symbol",
+      "type": "string",
+      "nullable": false,
+      "unique": false,
+      "note": "",
+      "interface": "input",
+      "options": {}
+    },
+    {
+      "field": "signal_type",
+      "type": "string",
+      "nullable": false,
+      "unique": false,
+      "note": "",
+      "interface": "input",
+      "options": {},
+      "defaultValue": "HOLD"
+    },
+    {
+      "field": "indicator",
+      "type": "string",
+      "nullable": false,
+      "unique": false,
+      "note": "",
+      "interface": "input",
+      "options": {},
+      "defaultValue": "RSI + Spread"
+    },
+    {
+      "field": "score",
+      "type": "float",
+      "nullable": false,
+      "defaultValue": 50,
+      "note": "",
+      "interface": "input",
+      "options": {}
+    },
+    {
+      "field": "rsi_value",
+      "type": "float",
+      "nullable": true,
+      "defaultValue": 50,
+      "note": "",
+      "interface": "input",
+      "options": {}
+    },
+    {
+      "field": "summary",
+      "type": "text",
+      "nullable": false,
+      "note": "",
+      "interface": "textarea",
+      "options": {}
+    },
+    {
+      "field": "status",
+      "type": "string",
+      "nullable": false,
+      "unique": false,
+      "note": "",
+      "interface": "input",
+      "options": {},
+      "defaultValue": "active"
+    },
+    {
+      "field": "triggered_at",
+      "type": "string",
+      "nullable": false,
+      "unique": false,
+      "note": "",
+      "interface": "input",
+      "options": {}
+    }
+  ]
+}

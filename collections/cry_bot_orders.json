@@ -1,0 +1,110 @@
+{
+  "collection": "cry_bot_orders",
+  "label": "Riwayat Saran & Order Bot",
+  "icon": "receipt",
+  "note": "Log saran AI, persetujuan HITL, dan eksekusi order beli/jual bot.",
+  "primaryKey": "uuid",
+  "fields": [
+    {
+      "field": "strategy_id",
+      "type": "string",
+      "nullable": false,
+      "unique": false,
+      "note": "",
+      "interface": "input",
+      "options": {}
+    },
+    {
+      "field": "owner_id",
+      "type": "string",
+      "nullable": true,
+      "unique": false,
+      "note": "",
+      "interface": "input",
+      "options": {}
+    },
+    {
+      "field": "asset_symbol",
+      "type": "string",
+      "nullable": false,
+      "unique": false,
+      "note": "",
+      "interface": "input",
+      "options": {}
+    },
+    {
+      "field": "action",
+      "type": "string",
+      "nullable": false,
+      "unique": false,
+      "note": "",
+      "interface": "input",
+      "options": {},
+      "defaultValue": "BUY"
+    },
+    {
+      "field": "execution_mode",
+      "type": "string",
+      "nullable": false,
+      "unique": false,
+      "note": "",
+      "interface": "input",
+      "options": {},
+      "defaultValue": "paper_trading"
+    },
+    {
+      "field": "price",
+      "type": "float",
+      "nullable": false,
+      "defaultValue": 0,
+      "note": "",
+      "interface": "input",
+      "options": {}
+    },
+    {
+      "field": "quantity",
+      "type": "float",
+      "nullable": false,
+      "defaultValue": 0,
+      "note": "",
+      "interface": "input",
+      "options": {}
+    },
+    {
+      "field": "ai_reasoning",
+      "type": "text",
+      "nullable": true,
+      "note": "",
+      "interface": "textarea",
+      "options": {}
+    },
+    {
+      "field": "approval_status",
+      "type": "string",
+      "nullable": false,
+      "unique": false,
+      "note": "",
+      "interface": "input",
+      "options": {},
+      "defaultValue": "pending"
+    },
+    {
+      "field": "broker_order_id",
+      "type": "string",
+      "nullable": true,
+      "unique": false,
+      "note": "",
+      "interface": "input",
+      "options": {}
+    },
+    {
+      "field": "executed_at",
+      "type": "string",
+      "nullable": false,
+      "unique": false,
+      "note": "",
+      "interface": "input",
+      "options": {}
+    }
+  ]
+}

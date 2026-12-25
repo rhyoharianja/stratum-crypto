@@ -1,0 +1,17 @@
+{
+  "name": "@stratum-apps/crypto",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@9.14.4",
+  "description": "Stratum Crypto & Market Intelligence — Multi-Source API Analytics, Power BI Dashboard, Auto-Flows & Per-User Bot",
+  "license": "MIT",
+  "scripts": {
+    "build:bundle": "node scripts/build-bundle.mjs",
+    "build": "pnpm --filter @stratum-crypto/market-engine build && pnpm -r run build && node scripts/build-bundle.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.1",
+    "typescript": "^5.7.2"
+  }
+}

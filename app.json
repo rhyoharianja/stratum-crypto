@@ -1,0 +1,14 @@
+{
+  "manifestVersion": 1,
+  "appId": "stratum-crypto",
+  "name": "Stratum Crypto & Market Intelligence",
+  "version": "1.0.0",
+  "namespace": "cry",
+  "coreVersion": "^0.1.0",
+  "color": "#f59e0b",
+  "category": "Finance, Crypto & Market BI",
+  "description": "Analisa Pasar Crypto, Trading (MT4/Trade4) & Saham (IDX/Global) dengan Multi-Source Open API Binding, Auto-Install Stratum Crypto Dashboard (Power BI), Analisa Flow Otomatis, serta Autonomous Trading Bot & Advisor Per-User.",
+  "extensions": ["crypto-portal"],
+  "requiredCoreExtensions": ["external-integration"],
+  "optionalPeers": []
+}

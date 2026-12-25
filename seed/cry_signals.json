@@ -1,0 +1,32 @@
+[
+  {
+    "asset_symbol": "SOL/USDT",
+    "signal_type": "BUY",
+    "indicator": "RSI(14) + EMA20",
+    "score": 82,
+    "rsi_value": 31.4,
+    "summary": "Momentum naik kuat (+4.12% 24j), RSI mendekati oversold rebound.",
+    "status": "active",
+    "triggered_at": "2026-12-24T17:00:00Z"
+  },
+  {
+    "asset_symbol": "ETH/USDT",
+    "signal_type": "ARBITRAGE",
+    "indicator": "Multi-Exchange Spread",
+    "score": 74,
+    "rsi_value": 48.2,
+    "summary": "Spread 0.25% antara Binance ($3,412.80) dan Kraken ($3,421.40).",
+    "status": "active",
+    "triggered_at": "2026-12-24T17:00:00Z"
+  },
+  {
+    "asset_symbol": "BTC/USDT",
+    "signal_type": "HOLD",
+    "indicator": "VWAP + Spread",
+    "score": 65,
+    "rsi_value": 56.8,
+    "summary": "Harga konsolidasi di sekitar VWAP $96,439 dengan spread 0.13%.",
+    "status": "active",
+    "triggered_at": "2026-12-24T17:00:00Z"
+  }
+]

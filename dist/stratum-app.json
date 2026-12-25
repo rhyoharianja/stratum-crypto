@@ -1,0 +1,2149 @@
+{
+  "manifestVersion": 1,
+  "appId": "stratum-crypto",
+  "name": "Stratum Crypto & Market Intelligence",
+  "version": "1.0.0",
+  "namespace": "cry",
+  "coreVersion": "^0.1.0",
+  "color": "#f59e0b",
+  "category": "Finance, Crypto & Market BI",
+  "description": "Analisa Pasar Crypto, Trading (MT4/Trade4) & Saham (IDX/Global) dengan Multi-Source Open API Binding, Auto-Install Stratum Crypto Dashboard (Power BI), Analisa Flow Otomatis, serta Autonomous Trading Bot & Advisor Per-User.",
+  "extensions": [
+    "crypto-portal"
+  ],
+  "requiredCoreExtensions": [
+    "external-integration"
+  ],
+  "optionalPeers": [],
+  "schema": {
+    "collections": [
+      {
+        "collection": "cry_assets",
+        "label": "Watchlist & Aset Pasar",
+        "icon": "coins",
+        "note": "Daftar aset Crypto, Forex/MT4 (Trade4), dan Saham (IDX/Global).",
+        "primaryKey": "uuid",
+        "fields": [
+          {
+            "field": "symbol",
+            "type": "string",
+            "nullable": false,
+            "unique": true,
+            "note": "",
+            "interface": "input",
+            "options": {}
+          },
+          {
+            "field": "name",
+            "type": "string",
+            "nullable": false,
+            "unique": false,
+            "note": "",
+            "interface": "input",
+            "options": {}
+          },
+          {
+            "field": "asset_class",
+            "type": "string",
+            "nullable": false,
+            "unique": false,
+            "note": "",
+            "interface": "input",
+            "options": {},
+            "defaultValue": "crypto"
+          },
+          {
+            "field": "base_currency",
+            "type": "string",
+            "nullable": false,
+            "unique": false,
+            "note": "",
+            "interface": "input",
+            "options": {},
+            "defaultValue": "BTC"
+          },
+          {
+            "field": "quote_currency",
+            "type": "string",
+            "nullable": false,
+            "unique": false,
+            "note": "",
+            "interface": "input",
+            "options": {},
+            "defaultValue": "USDT"
+          },
+          {
+            "field": "is_active",
+            "type": "boolean",
+            "nullable": false,
+            "defaultValue": true,
+            "note": "",
+            "interface": "boolean",
+            "options": {}
+          }
+        ]
+      },
+      {
+        "collection": "cry_bot_orders",
+        "label": "Riwayat Saran & Order Bot",
+        "icon": "receipt",
+        "note": "Log saran AI, persetujuan HITL, dan eksekusi order beli/jual bot.",
+        "primaryKey": "uuid",
+        "fields": [
+          {
+            "field": "strategy_id",
+            "type": "string",
+            "nullable": false,
+            "unique": false,
+            "note": "",
+            "interface": "input",
+            "options": {}
+          },
+          {
+            "field": "owner_id",
+            "type": "string",
+            "nullable": true,
+            "unique": false,
+            "note": "",
+            "interface": "input",
+            "options": {}
+          },
+          {
+            "field": "asset_symbol",
+            "type": "string",
+            "nullable": false,
+            "unique": false,
+            "note": "",
+            "interface": "input",
+            "options": {}
+          },
+          {
+            "field": "action",
+            "type": "string",
+            "nullable": false,
+            "unique": false,
+            "note": "",
+            "interface": "input",
+            "options": {},
+            "defaultValue": "BUY"
+          },
+          {
+            "field": "execution_mode",
+            "type": "string",
+            "nullable": false,
+            "unique": false,
+            "note": "",
+            "interface": "input",
+            "options": {},
+            "defaultValue": "paper_trading"
+          },
+          {
+            "field": "price",
+            "type": "float",
+            "nullable": false,
+            "defaultValue": 0,
+            "note": "",
+            "interface": "input",
+            "options": {}
+          },
+          {
+            "field": "quantity",
+            "type": "float",
+            "nullable": false,
+            "defaultValue": 0,
+            "note": "",
+            "interface": "input",
+            "options": {}
+          },
+          {
+            "field": "ai_reasoning",
+            "type": "text",
+            "nullable": true,
+            "note": "",
+            "interface": "textarea",
+            "options": {}
+          },
+          {
+            "field": "approval_status",
+            "type": "string",
+            "nullable": false,
+            "unique": false,
+            "note": "",
+            "interface": "input",
+            "options": {},
+            "defaultValue": "pending"
+          },
+          {
+            "field": "broker_order_id",
+            "type": "string",
+            "nullable": true,
+            "unique": false,
+            "note": "",
+            "interface": "input",
+            "options": {}
+          },
+          {
+            "field": "executed_at",
+            "type": "string",
+            "nullable": false,
+            "unique": false,
+            "note": "",
+            "interface": "input",
+            "options": {}
+          }
+        ]
+      },
+      {
+        "collection": "cry_bot_strategies",
+        "label": "Strategi Auto-Bot & Advisor",
+        "icon": "bot",
+        "note": "Konfigurasi bot pembelian, auto-select aset, & saran terjadwal per user/session.",
+        "primaryKey": "uuid",
+        "fields": [
+          {
+            "field": "session_name",
+            "type": "string",
+            "nullable": false,
+            "unique": false,
+            "note": "",
+            "interface": "input",
+            "options": {}
+          },
+          {
+            "field": "owner_id",
+            "type": "string",
+            "nullable": true,
+            "unique": false,
+            "note": "",
+            "interface": "input",
+            "options": {}
+          },
+          {
+            "field": "mode",
+            "type": "string",
+            "nullable": false,
+            "unique": false,
+            "note": "",
+            "interface": "input",
+            "options": {},
+            "defaultValue": "paper_trading"
+          },
+          {
+            "field": "interval_cron",
+            "type": "string",
+            "nullable": false,
+            "unique": false,
+            "note": "",
+            "interface": "input",
+            "options": {},
+            "defaultValue": "15m"
+          },
+          {
+            "field": "asset_selection",
+            "type": "string",
+            "nullable": false,
+            "unique": false,
+            "note": "",
+            "interface": "input",
+            "options": {},
+            "defaultValue": "auto_select"
+          },
+          {
+            "field": "target_assets",
+            "type": "string",
+            "nullable": true,
+            "unique": false,
+            "note": "",
+            "interface": "input",
+            "options": {},
+            "defaultValue": "BTC/USDT,ETH/USDT,SOL/USDT"
+          },
+          {
+            "field": "risk_profile",
+            "type": "string",
+            "nullable": false,
+            "unique": false,
+            "note": "",
+            "interface": "input",
+            "options": {},
+            "defaultValue": "moderate"
+          },
+          {
+            "field": "max_budget_per_trade",
+            "type": "float",
+            "nullable": false,
+            "defaultValue": 100,
+            "note": "",
+            "interface": "input",
+            "options": {}
+          },
+          {
+            "field": "take_profit_pct",
+            "type": "float",
+            "nullable": false,
+            "defaultValue": 8,
+            "note": "",
+            "interface": "input",
+            "options": {}
+          },
+          {
+            "field": "stop_loss_pct",
+            "type": "float",
+            "nullable": false,
+            "defaultValue": 4,
+            "note": "",
+            "interface": "input",
+            "options": {}
+          },
+          {
+            "field": "daily_loss_limit_pct",
+            "type": "float",
+            "nullable": false,
+            "defaultValue": 10,
+            "note": "",
+            "interface": "input",
+            "options": {}
+          },
+          {
+            "field": "broker_integration_id",
+            "type": "string",
+            "nullable": true,
+            "unique": false,
+            "note": "",
+            "interface": "input",
+            "options": {}
+          },
+          {
+            "field": "is_active",
+            "type": "boolean",
+            "nullable": false,
+            "defaultValue": true,
+            "note": "",
+            "interface": "boolean",
+            "options": {}
+          }
+        ]
+      },
+      {
+        "collection": "cry_comparisons",
+        "label": "Matriks Komparasi & Arbitrase",
+        "icon": "git-compare",
+        "note": "Hasil komparasi lintas sumber API (Min, Max, Median, VWAP, Spread %).",
+        "primaryKey": "uuid",
+        "fields": [
+          {
+            "field": "asset_symbol",
+            "type": "string",
+            "nullable": false,
+            "unique": false,
+            "note": "",
+            "interface": "input",
+            "options": {}
+          },
+          {
+            "field": "sources_count",
+            "type": "integer",
+            "nullable": false,
+            "defaultValue": 0,
+            "note": "",
+            "interface": "input",
+            "options": {}
+          },
+          {
+            "field": "min_price",
+            "type": "float",
+            "nullable": false,
+            "defaultValue": 0,
+            "note": "",
+            "interface": "input",
+            "options": {}
+          },
+          {
+            "field": "max_price",
+            "type": "float",
+            "nullable": false,
+            "defaultValue": 0,
+            "note": "",
+            "interface": "input",
+            "options": {}
+          },
+          {
+            "field": "median_price",
+            "type": "float",
+            "nullable": false,
+            "defaultValue": 0,
+            "note": "",
+            "interface": "input",
+            "options": {}
+          },
+          {
+            "field": "vwap_price",
+            "type": "float",
+            "nullable": false,
+            "defaultValue": 0,
+            "note": "",
+            "interface": "input",
+            "options": {}
+          },
+          {
+            "field": "spread_pct",
+            "type": "float",
+            "nullable": false,
+            "defaultValue": 0,
+            "note": "",
+            "interface": "input",
+            "options": {}
+          },
+          {
+            "field": "best_buy_source",
+            "type": "string",
+            "nullable": false,
+            "unique": false,
+            "note": "",
+            "interface": "input",
+            "options": {}
+          },
+          {
+            "field": "best_sell_source",
+            "type": "string",
+            "nullable": false,
+            "unique": false,
+            "note": "",
+            "interface": "input",
+            "options": {}
+          },
+          {
+            "field": "calculated_at",
+            "type": "string",
+            "nullable": false,
+            "unique": false,
+            "note": "",
+            "interface": "input",
+            "options": {}
+          }
+        ]
+      },
+      {
+        "collection": "cry_data_sources",
+        "label": "Binding Sumber Data API",
+        "icon": "plug",
+        "note": "Menghubungkan aset dengan beberapa External Integration API untuk komparasi.",
+        "primaryKey": "uuid",
+        "fields": [
+          {
+            "field": "asset_symbol",
+            "type": "string",
+            "nullable": false,
+            "unique": false,
+            "note": "",
+            "interface": "input",
+            "options": {}
+          },
+          {
+            "field": "integration_id",
+            "type": "string",
+            "nullable": true,
+            "unique": false,
+            "note": "",
+            "interface": "input",
+            "options": {}
+          },
+          {
+            "field": "provider_name",
+            "type": "string",
+            "nullable": false,
+            "unique": false,
+            "note": "",
+            "interface": "input",
+            "options": {}
+          },
+          {
+            "field": "provider_category",
+            "type": "string",
+            "nullable": false,
+            "unique": false,
+            "note": "",
+            "interface": "input",
+            "options": {},
+            "defaultValue": "crypto_exchange"
+          },
+          {
+            "field": "endpoint_url",
+            "type": "string",
+            "nullable": false,
+            "unique": false,
+            "note": "",
+            "interface": "input",
+            "options": {}
+          },
+          {
+            "field": "price_path",
+            "type": "string",
+            "nullable": false,
+            "unique": false,
+            "note": "",
+            "interface": "input",
+            "options": {},
+            "defaultValue": "price"
+          },
+          {
+            "field": "volume_path",
+            "type": "string",
+            "nullable": true,
+            "unique": false,
+            "note": "",
+            "interface": "input",
+            "options": {},
+            "defaultValue": "volume"
+          },
+          {
+            "field": "weight",
+            "type": "float",
+            "nullable": false,
+            "defaultValue": 1,
+            "note": "",
+            "interface": "input",
+            "options": {}
+          },
+          {
+            "field": "is_primary",
+            "type": "boolean",
+            "nullable": false,
+            "defaultValue": false,
+            "note": "",
+            "interface": "boolean",
+            "options": {}
+          },
+          {
+            "field": "is_active",
+            "type": "boolean",
+            "nullable": false,
+            "defaultValue": true,
+            "note": "",
+            "interface": "boolean",
+            "options": {}
+          }
+        ]
+      },
+      {
+        "collection": "cry_market_ticks",
+        "label": "Market Ticks Multi-Sumber",
+        "icon": "activity",
+        "note": "Snapshot harga real-time ternormalisasi dari tiap sumber Open API.",
+        "primaryKey": "uuid",
+        "fields": [
+          {
+            "field": "asset_symbol",
+            "type": "string",
+            "nullable": false,
+            "unique": false,
+            "note": "",
+            "interface": "input",
+            "options": {}
+          },
+          {
+            "field": "provider_name",
+            "type": "string",
+            "nullable": false,
+            "unique": false,
+            "note": "",
+            "interface": "input",
+            "options": {}
+          },
+          {
+            "field": "price",
+            "type": "float",
+            "nullable": false,
+            "defaultValue": 0,
+            "note": "",
+            "interface": "input",
+            "options": {}
+          },
+          {
+            "field": "volume_24h",
+            "type": "float",
+            "nullable": true,
+            "defaultValue": 0,
+            "note": "",
+            "interface": "input",
+            "options": {}
+          },
+          {
+            "field": "bid",
+            "type": "float",
+            "nullable": true,
+            "defaultValue": 0,
+            "note": "",
+            "interface": "input",
+            "options": {}
+          },
+          {
+            "field": "ask",
+            "type": "float",
+            "nullable": true,
+            "defaultValue": 0,
+            "note": "",
+            "interface": "input",
+            "options": {}
+          },
+          {
+            "field": "change_24h_pct",
+            "type": "float",
+            "nullable": true,
+            "defaultValue": 0,
+            "note": "",
+            "interface": "input",
+            "options": {}
+          },
+          {
+            "field": "fetched_at",
+            "type": "string",
+            "nullable": false,
+            "unique": false,
+            "note": "",
+            "interface": "input",
+            "options": {}
+          }
+        ]
+      },
+      {
+        "collection": "cry_ohlcv",
+        "label": "Data Candlestick OHLCV",
+        "icon": "bar-chart-2",
+        "note": "Data historis OHLCV untuk kalkulasi indikator teknikal & grafik.",
+        "primaryKey": "uuid",
+        "fields": [
+          {
+            "field": "asset_symbol",
+            "type": "string",
+            "nullable": false,
+            "unique": false,
+            "note": "",
+            "interface": "input",
+            "options": {}
+          },
+          {
+            "field": "timeframe",
+            "type": "string",
+            "nullable": false,
+            "unique": false,
+            "note": "",
+            "interface": "input",
+            "options": {},
+            "defaultValue": "1h"
+          },
+          {
+            "field": "open",
+            "type": "float",
+            "nullable": false,
+            "defaultValue": 0,
+            "note": "",
+            "interface": "input",
+            "options": {}
+          },
+          {
+            "field": "high",
+            "type": "float",
+            "nullable": false,
+            "defaultValue": 0,
+            "note": "",
+            "interface": "input",
+            "options": {}
+          },
+          {
+            "field": "low",
+            "type": "float",
+            "nullable": false,
+            "defaultValue": 0,
+            "note": "",
+            "interface": "input",
+            "options": {}
+          },
+          {
+            "field": "close",
+            "type": "float",
+            "nullable": false,
+            "defaultValue": 0,
+            "note": "",
+            "interface": "input",
+            "options": {}
+          },
+          {
+            "field": "volume",
+            "type": "float",
+            "nullable": true,
+            "defaultValue": 0,
+            "note": "",
+            "interface": "input",
+            "options": {}
+          },
+          {
+            "field": "timestamp",
+            "type": "string",
+            "nullable": false,
+            "unique": false,
+            "note": "",
+            "interface": "input",
+            "options": {}
+          }
+        ]
+      },
+      {
+        "collection": "cry_portal_settings",
+        "label": "Pengaturan Portal & Login",
+        "icon": "settings",
+        "note": "Konfigurasi branding, tema, dan halaman login Stratum Crypto.",
+        "primaryKey": "uuid",
+        "singleton": true,
+        "fields": [
+          {
+            "field": "brand_name",
+            "type": "string",
+            "nullable": false,
+            "unique": false,
+            "note": "",
+            "interface": "input",
+            "options": {},
+            "defaultValue": "Stratum Crypto & Market Intelligence"
+          },
+          {
+            "field": "tagline",
+            "type": "string",
+            "nullable": true,
+            "unique": false,
+            "note": "",
+            "interface": "input",
+            "options": {},
+            "defaultValue": "Multi-Source Open API Analytics, Power BI, Auto-Flows & Trading Advisor"
+          },
+          {
+            "field": "logo_url",
+            "type": "string",
+            "nullable": true,
+            "unique": false,
+            "note": "",
+            "interface": "input",
+            "options": {},
+            "defaultValue": ""
+          },
+          {
+            "field": "primary_color",
+            "type": "string",
+            "nullable": false,
+            "unique": false,
+            "note": "",
+            "interface": "input",
+            "options": {},
+            "defaultValue": "#f59e0b"
+          },
+          {
+            "field": "default_theme",
+            "type": "string",
+            "nullable": false,
+            "unique": false,
+            "note": "",
+            "interface": "input",
+            "options": {},
+            "defaultValue": "dark"
+          },
+          {
+            "field": "login_style",
+            "type": "string",
+            "nullable": false,
+            "unique": false,
+            "note": "",
+            "interface": "input",
+            "options": {},
+            "defaultValue": "right"
+          },
+          {
+            "field": "login_background",
+            "type": "string",
+            "nullable": true,
+            "unique": false,
+            "note": "",
+            "interface": "input",
+            "options": {},
+            "defaultValue": "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=1920&q=80"
+          },
+          {
+            "field": "login_note",
+            "type": "string",
+            "nullable": true,
+            "unique": false,
+            "note": "",
+            "interface": "input",
+            "options": {},
+            "defaultValue": "Dilindungi Kebijakan RBAC Stratum Core & Enkripsi AES-256-GCM."
+          }
+        ]
+      },
+      {
+        "collection": "cry_portfolios",
+        "label": "Portofolio & PnL",
+        "icon": "wallet",
+        "note": "Kepemilikan aset, modal rata-rata, dan unrealized PnL.",
+        "primaryKey": "uuid",
+        "fields": [
+          {
+            "field": "asset_symbol",
+            "type": "string",
+            "nullable": false,
+            "unique": false,
+            "note": "",
+            "interface": "input",
+            "options": {}
+          },
+          {
+            "field": "quantity",
+            "type": "float",
+            "nullable": false,
+            "defaultValue": 0,
+            "note": "",
+            "interface": "input",
+            "options": {}
+          },
+          {
+            "field": "avg_buy_price",
+            "type": "float",
+            "nullable": false,
+            "defaultValue": 0,
+            "note": "",
+            "interface": "input",
+            "options": {}
+          },
+          {
+            "field": "current_price",
+            "type": "float",
+            "nullable": false,
+            "defaultValue": 0,
+            "note": "",
+            "interface": "input",
+            "options": {}
+          },
+          {
+            "field": "current_value",
+            "type": "float",
+            "nullable": false,
+            "defaultValue": 0,
+            "note": "",
+            "interface": "input",
+            "options": {}
+          },
+          {
+            "field": "pnl_pct",
+            "type": "float",
+            "nullable": false,
+            "defaultValue": 0,
+            "note": "",
+            "interface": "input",
+            "options": {}
+          },
+          {
+            "field": "owner_id",
+            "type": "string",
+            "nullable": true,
+            "unique": false,
+            "note": "",
+            "interface": "input",
+            "options": {}
+          }
+        ]
+      },
+      {
+        "collection": "cry_signals",
+        "label": "Sinyal Teknikal & Anomali",
+        "icon": "zap",
+        "note": "Sinyal BUY/SELL/HOLD/ARBITRAGE dari Market Engine & AI Stratum.",
+        "primaryKey": "uuid",
+        "fields": [
+          {
+            "field": "asset_symbol",
+            "type": "string",
+            "nullable": false,
+            "unique": false,
+            "note": "",
+            "interface": "input",
+            "options": {}
+          },
+          {
+            "field": "signal_type",
+            "type": "string",
+            "nullable": false,
+            "unique": false,
+            "note": "",
+            "interface": "input",
+            "options": {},
+            "defaultValue": "HOLD"
+          },
+          {
+            "field": "indicator",
+            "type": "string",
+            "nullable": false,
+            "unique": false,
+            "note": "",
+            "interface": "input",
+            "options": {},
+            "defaultValue": "RSI + Spread"
+          },
+          {
+            "field": "score",
+            "type": "float",
+            "nullable": false,
+            "defaultValue": 50,
+            "note": "",
+            "interface": "input",
+            "options": {}
+          },
+          {
+            "field": "rsi_value",
+            "type": "float",
+            "nullable": true,
+            "defaultValue": 50,
+            "note": "",
+            "interface": "input",
+            "options": {}
+          },
+          {
+            "field": "summary",
+            "type": "text",
+            "nullable": false,
+            "note": "",
+            "interface": "textarea",
+            "options": {}
+          },
+          {
+            "field": "status",
+            "type": "string",
+            "nullable": false,
+            "unique": false,
+            "note": "",
+            "interface": "input",
+            "options": {},
+            "defaultValue": "active"
+          },
+          {
+            "field": "triggered_at",
+            "type": "string",
+            "nullable": false,
+            "unique": false,
+            "note": "",
+            "interface": "input",
+            "options": {}
+          }
+        ]
+      }
+    ]
+  },
+  "rbac": {
+    "roles": [
+      {
+        "name": "Crypto Admin",
+        "admin_access": false,
+        "description": "Administrator penuh Stratum Crypto, sumber API & bot."
+      },
+      {
+        "name": "Quant Analyst",
+        "admin_access": false,
+        "description": "Analis kuantitatif: kelola sumber API, komparasi, sinyal & Power BI."
+      },
+      {
+        "name": "Trader",
+        "admin_access": false,
+        "description": "Trader: kelola portofolio, strategi bot & eksekusi order."
+      },
+      {
+        "name": "Viewer",
+        "admin_access": false,
+        "description": "Pengamat: baca watchlist, komparasi & sinyal pasar."
+      }
+    ],
+    "policies": [
+      {
+        "role": "Crypto Admin",
+        "collection": "cry_assets",
+        "action": "create",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Crypto Admin",
+        "collection": "cry_assets",
+        "action": "read",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Crypto Admin",
+        "collection": "cry_assets",
+        "action": "update",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Crypto Admin",
+        "collection": "cry_assets",
+        "action": "delete",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Crypto Admin",
+        "collection": "cry_data_sources",
+        "action": "create",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Crypto Admin",
+        "collection": "cry_data_sources",
+        "action": "read",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Crypto Admin",
+        "collection": "cry_data_sources",
+        "action": "update",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Crypto Admin",
+        "collection": "cry_data_sources",
+        "action": "delete",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Crypto Admin",
+        "collection": "cry_market_ticks",
+        "action": "create",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Crypto Admin",
+        "collection": "cry_market_ticks",
+        "action": "read",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Crypto Admin",
+        "collection": "cry_market_ticks",
+        "action": "update",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Crypto Admin",
+        "collection": "cry_market_ticks",
+        "action": "delete",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Crypto Admin",
+        "collection": "cry_ohlcv",
+        "action": "create",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Crypto Admin",
+        "collection": "cry_ohlcv",
+        "action": "read",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Crypto Admin",
+        "collection": "cry_ohlcv",
+        "action": "update",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Crypto Admin",
+        "collection": "cry_ohlcv",
+        "action": "delete",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Crypto Admin",
+        "collection": "cry_comparisons",
+        "action": "create",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Crypto Admin",
+        "collection": "cry_comparisons",
+        "action": "read",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Crypto Admin",
+        "collection": "cry_comparisons",
+        "action": "update",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Crypto Admin",
+        "collection": "cry_comparisons",
+        "action": "delete",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Crypto Admin",
+        "collection": "cry_signals",
+        "action": "create",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Crypto Admin",
+        "collection": "cry_signals",
+        "action": "read",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Crypto Admin",
+        "collection": "cry_signals",
+        "action": "update",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Crypto Admin",
+        "collection": "cry_signals",
+        "action": "delete",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Crypto Admin",
+        "collection": "cry_portfolios",
+        "action": "create",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Crypto Admin",
+        "collection": "cry_portfolios",
+        "action": "read",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Crypto Admin",
+        "collection": "cry_portfolios",
+        "action": "update",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Crypto Admin",
+        "collection": "cry_portfolios",
+        "action": "delete",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Crypto Admin",
+        "collection": "cry_bot_strategies",
+        "action": "create",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Crypto Admin",
+        "collection": "cry_bot_strategies",
+        "action": "read",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Crypto Admin",
+        "collection": "cry_bot_strategies",
+        "action": "update",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Crypto Admin",
+        "collection": "cry_bot_strategies",
+        "action": "delete",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Crypto Admin",
+        "collection": "cry_bot_orders",
+        "action": "create",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Crypto Admin",
+        "collection": "cry_bot_orders",
+        "action": "read",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Crypto Admin",
+        "collection": "cry_bot_orders",
+        "action": "update",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Crypto Admin",
+        "collection": "cry_bot_orders",
+        "action": "delete",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Crypto Admin",
+        "collection": "cry_portal_settings",
+        "action": "create",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Crypto Admin",
+        "collection": "cry_portal_settings",
+        "action": "read",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Crypto Admin",
+        "collection": "cry_portal_settings",
+        "action": "update",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Crypto Admin",
+        "collection": "cry_portal_settings",
+        "action": "delete",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Quant Analyst",
+        "collection": "cry_assets",
+        "action": "create",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Quant Analyst",
+        "collection": "cry_assets",
+        "action": "read",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Quant Analyst",
+        "collection": "cry_assets",
+        "action": "update",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Quant Analyst",
+        "collection": "cry_data_sources",
+        "action": "create",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Quant Analyst",
+        "collection": "cry_data_sources",
+        "action": "read",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Quant Analyst",
+        "collection": "cry_data_sources",
+        "action": "update",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Quant Analyst",
+        "collection": "cry_market_ticks",
+        "action": "create",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Quant Analyst",
+        "collection": "cry_market_ticks",
+        "action": "read",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Quant Analyst",
+        "collection": "cry_market_ticks",
+        "action": "update",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Quant Analyst",
+        "collection": "cry_ohlcv",
+        "action": "create",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Quant Analyst",
+        "collection": "cry_ohlcv",
+        "action": "read",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Quant Analyst",
+        "collection": "cry_ohlcv",
+        "action": "update",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Quant Analyst",
+        "collection": "cry_comparisons",
+        "action": "create",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Quant Analyst",
+        "collection": "cry_comparisons",
+        "action": "read",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Quant Analyst",
+        "collection": "cry_comparisons",
+        "action": "update",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Quant Analyst",
+        "collection": "cry_signals",
+        "action": "create",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Quant Analyst",
+        "collection": "cry_signals",
+        "action": "read",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Quant Analyst",
+        "collection": "cry_signals",
+        "action": "update",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Trader",
+        "collection": "cry_portfolios",
+        "action": "create",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Trader",
+        "collection": "cry_portfolios",
+        "action": "read",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Trader",
+        "collection": "cry_portfolios",
+        "action": "update",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Trader",
+        "collection": "cry_bot_strategies",
+        "action": "create",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Trader",
+        "collection": "cry_bot_strategies",
+        "action": "read",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Trader",
+        "collection": "cry_bot_strategies",
+        "action": "update",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Trader",
+        "collection": "cry_bot_orders",
+        "action": "create",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Trader",
+        "collection": "cry_bot_orders",
+        "action": "read",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Trader",
+        "collection": "cry_bot_orders",
+        "action": "update",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Trader",
+        "collection": "cry_assets",
+        "action": "read",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Viewer",
+        "collection": "cry_assets",
+        "action": "read",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Trader",
+        "collection": "cry_comparisons",
+        "action": "read",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Viewer",
+        "collection": "cry_comparisons",
+        "action": "read",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Trader",
+        "collection": "cry_signals",
+        "action": "read",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Viewer",
+        "collection": "cry_signals",
+        "action": "read",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Trader",
+        "collection": "cry_market_ticks",
+        "action": "read",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "role": "Viewer",
+        "collection": "cry_market_ticks",
+        "action": "read",
+        "permissions": {},
+        "fields": [
+          "*"
+        ]
+      }
+    ]
+  },
+  "navigation": {
+    "sidebar": [
+      {
+        "label": "Portal Crypto (/crypto/)",
+        "target_type": "url",
+        "target_ref": "/crypto/",
+        "sort": 1
+      },
+      {
+        "label": "Matriks Komparasi",
+        "target_type": "collection",
+        "target_ref": "cry_comparisons",
+        "default_view": "table",
+        "sort": 2
+      },
+      {
+        "label": "Watchlist & Aset",
+        "target_type": "collection",
+        "target_ref": "cry_assets",
+        "default_view": "table",
+        "sort": 3
+      },
+      {
+        "label": "Open API & Binder",
+        "target_type": "collection",
+        "target_ref": "cry_data_sources",
+        "default_view": "table",
+        "sort": 4
+      },
+      {
+        "label": "Live Market Ticks",
+        "target_type": "collection",
+        "target_ref": "cry_market_ticks",
+        "default_view": "table",
+        "sort": 5
+      },
+      {
+        "label": "Sinyal & Arbitrase",
+        "target_type": "collection",
+        "target_ref": "cry_signals",
+        "default_view": "table",
+        "sort": 6
+      },
+      {
+        "label": "Portofolio & PnL",
+        "target_type": "collection",
+        "target_ref": "cry_portfolios",
+        "default_view": "table",
+        "sort": 7
+      },
+      {
+        "label": "Auto-Bot & Advisor",
+        "target_type": "collection",
+        "target_ref": "cry_bot_strategies",
+        "default_view": "table",
+        "sort": 8
+      },
+      {
+        "label": "Order & Approval Log",
+        "target_type": "collection",
+        "target_ref": "cry_bot_orders",
+        "default_view": "table",
+        "sort": 9
+      }
+    ]
+  },
+  "flows": [
+    {
+      "name": "cry-multi-source-sync",
+      "description": "Flow otomatis menarik harga dari seluruh External Integration API yang diikat ke aset Crypto/MT4/Saham.",
+      "status": "active",
+      "trigger": "schedule",
+      "options": {
+        "cron": "*/5 * * * *",
+        "collections": [
+          "cry_data_sources",
+          "cry_market_ticks"
+        ],
+        "autoInstalled": true
+      }
+    },
+    {
+      "name": "cry-comparison-and-alert",
+      "description": "Menghitung Spread/Arbitrase, VWAP, & RSI otomatis setiap ada tick baru di cry_market_ticks.",
+      "status": "active",
+      "trigger": "items.create",
+      "options": {
+        "collections": [
+          "cry_market_ticks"
+        ],
+        "outputCollections": [
+          "cry_comparisons",
+          "cry_signals"
+        ],
+        "autoInstalled": true
+      }
+    },
+    {
+      "name": "cry-ai-market-digest",
+      "description": "Mengirim ringkasan komparasi multi-exchange & sinyal ke AI Stratum + Bot Advisor per session.",
+      "status": "active",
+      "trigger": "schedule",
+      "options": {
+        "cron": "0 * * * *",
+        "collections": [
+          "cry_comparisons",
+          "cry_signals",
+          "cry_bot_strategies"
+        ],
+        "autoInstalled": true
+      }
+    }
+  ],
+  "seed": {
+    "cry_assets": [
+      {
+        "symbol": "BTC/USDT",
+        "name": "Bitcoin",
+        "asset_class": "crypto",
+        "base_currency": "BTC",
+        "quote_currency": "USDT",
+        "is_active": true
+      },
+      {
+        "symbol": "ETH/USDT",
+        "name": "Ethereum",
+        "asset_class": "crypto",
+        "base_currency": "ETH",
+        "quote_currency": "USDT",
+        "is_active": true
+      },
+      {
+        "symbol": "SOL/USDT",
+        "name": "Solana",
+        "asset_class": "crypto",
+        "base_currency": "SOL",
+        "quote_currency": "USDT",
+        "is_active": true
+      },
+      {
+        "symbol": "XAU/USD",
+        "name": "Gold Spot (MT4/Trade4)",
+        "asset_class": "forex",
+        "base_currency": "XAU",
+        "quote_currency": "USD",
+        "is_active": true
+      },
+      {
+        "symbol": "BBCA.JK",
+        "name": "Bank Central Asia Tbk (IDX)",
+        "asset_class": "stock",
+        "base_currency": "BBCA",
+        "quote_currency": "IDR",
+        "is_active": true
+      }
+    ],
+    "cry_bot_orders": [
+      {
+        "strategy_id": "dca-screener",
+        "owner_id": "admin",
+        "asset_symbol": "SOL/USDT",
+        "action": "BUY",
+        "execution_mode": "paper_trading",
+        "price": 194.2,
+        "quantity": 1.28,
+        "ai_reasoning": "Auto-Screener memilih SOL/USDT (Skor 82, RSI 31.4, volume +4.12%).",
+        "approval_status": "executed",
+        "broker_order_id": "PAPER-SOL-001",
+        "executed_at": "2026-12-24T17:00:00Z"
+      },
+      {
+        "strategy_id": "advisor-gold",
+        "owner_id": "admin",
+        "asset_symbol": "XAU/USD",
+        "action": "BUY",
+        "execution_mode": "semi_auto",
+        "price": 2642.5,
+        "quantity": 0.1,
+        "ai_reasoning": "Gold stabil di atas support MT4 ($2,642.50). Menunggu konfirmasi user.",
+        "approval_status": "pending",
+        "broker_order_id": "",
+        "executed_at": "2026-12-24T17:00:00Z"
+      }
+    ],
+    "cry_bot_strategies": [
+      {
+        "session_name": "DCA & Screener Harian (Paper)",
+        "owner_id": "admin",
+        "mode": "paper_trading",
+        "interval_cron": "15m",
+        "asset_selection": "auto_select",
+        "target_assets": "BTC/USDT,ETH/USDT,SOL/USDT",
+        "risk_profile": "moderate",
+        "max_budget_per_trade": 250,
+        "take_profit_pct": 8,
+        "stop_loss_pct": 4,
+        "daily_loss_limit_pct": 10,
+        "broker_integration_id": "binance-paper",
+        "is_active": true
+      },
+      {
+        "session_name": "Advisor Saham & Gold (Semi-Auto)",
+        "owner_id": "admin",
+        "mode": "semi_auto",
+        "interval_cron": "1h",
+        "asset_selection": "manual",
+        "target_assets": "XAU/USD,BBCA.JK",
+        "risk_profile": "conservative",
+        "max_budget_per_trade": 500,
+        "take_profit_pct": 5,
+        "stop_loss_pct": 2.5,
+        "daily_loss_limit_pct": 5,
+        "broker_integration_id": "mt4-trade4",
+        "is_active": true
+      }
+    ],
+    "cry_comparisons": [
+      {
+        "asset_symbol": "BTC/USDT",
+        "sources_count": 4,
+        "min_price": 96385,
+        "max_price": 96510,
+        "median_price": 96430.25,
+        "vwap_price": 96439.1,
+        "spread_pct": 0.13,
+        "best_buy_source": "OKX Public API",
+        "best_sell_source": "Bybit Public API",
+        "calculated_at": "2026-12-24T17:00:00Z"
+      },
+      {
+        "asset_symbol": "ETH/USDT",
+        "sources_count": 2,
+        "min_price": 3412.8,
+        "max_price": 3421.4,
+        "median_price": 3417.1,
+        "vwap_price": 3414.8,
+        "spread_pct": 0.25,
+        "best_buy_source": "Binance Public API",
+        "best_sell_source": "Kraken Public API",
+        "calculated_at": "2026-12-24T17:00:00Z"
+      },
+      {
+        "asset_symbol": "SOL/USDT",
+        "sources_count": 1,
+        "min_price": 194.2,
+        "max_price": 194.2,
+        "median_price": 194.2,
+        "vwap_price": 194.2,
+        "spread_pct": 0,
+        "best_buy_source": "Binance Public API",
+        "best_sell_source": "Binance Public API",
+        "calculated_at": "2026-12-24T17:00:00Z"
+      }
+    ],
+    "cry_data_sources": [
+      {
+        "asset_symbol": "BTC/USDT",
+        "provider_name": "Binance Public API",
+        "provider_category": "crypto_exchange",
+        "endpoint_url": "https://api.binance.com/api/v3/ticker/24hr?symbol=BTCUSDT",
+        "price_path": "lastPrice",
+        "volume_path": "quoteVolume",
+        "weight": 1.5,
+        "is_primary": true,
+        "is_active": true
+      },
+      {
+        "asset_symbol": "BTC/USDT",
+        "provider_name": "Bybit Public API",
+        "provider_category": "crypto_exchange",
+        "endpoint_url": "https://api.bybit.com/v5/market/tickers?category=spot&symbol=BTCUSDT",
+        "price_path": "result.list[0].lastPrice",
+        "volume_path": "result.list[0].turnover24h",
+        "weight": 1.2,
+        "is_primary": false,
+        "is_active": true
+      },
+      {
+        "asset_symbol": "BTC/USDT",
+        "provider_name": "OKX Public API",
+        "provider_category": "crypto_exchange",
+        "endpoint_url": "https://www.okx.com/api/v5/market/ticker?instId=BTC-USDT",
+        "price_path": "data[0].last",
+        "volume_path": "data[0].volCcy24h",
+        "weight": 1.2,
+        "is_primary": false,
+        "is_active": true
+      },
+      {
+        "asset_symbol": "BTC/USDT",
+        "provider_name": "CoinGecko API",
+        "provider_category": "crypto_aggregator",
+        "endpoint_url": "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd",
+        "price_path": "bitcoin.usd",
+        "volume_path": "",
+        "weight": 1,
+        "is_primary": false,
+        "is_active": true
+      },
+      {
+        "asset_symbol": "ETH/USDT",
+        "provider_name": "Binance Public API",
+        "provider_category": "crypto_exchange",
+        "endpoint_url": "https://api.binance.com/api/v3/ticker/24hr?symbol=ETHUSDT",
+        "price_path": "lastPrice",
+        "volume_path": "quoteVolume",
+        "weight": 1.5,
+        "is_primary": true,
+        "is_active": true
+      },
+      {
+        "asset_symbol": "ETH/USDT",
+        "provider_name": "Kraken Public API",
+        "provider_category": "crypto_exchange",
+        "endpoint_url": "https://api.kraken.com/0/public/Ticker?pair=ETHUSD",
+        "price_path": "result.XETHZUSD.c[0]",
+        "volume_path": "result.XETHZUSD.v[1]",
+        "weight": 1.1,
+        "is_primary": false,
+        "is_active": true
+      },
+      {
+        "asset_symbol": "XAU/USD",
+        "provider_name": "MetaTrader 4 (Trade4 Bridge)",
+        "provider_category": "trading_broker",
+        "endpoint_url": "https://bridge.example.local/mt4/tick?symbol=XAUUSD",
+        "price_path": "bid",
+        "volume_path": "",
+        "weight": 1,
+        "is_primary": true,
+        "is_active": true
+      },
+      {
+        "asset_symbol": "BBCA.JK",
+        "provider_name": "Invezgo IDX API",
+        "provider_category": "stock_idx",
+        "endpoint_url": "https://api.invezgo.com/v1/idx/quote/BBCA",
+        "price_path": "close",
+        "volume_path": "volume",
+        "weight": 1,
+        "is_primary": true,
+        "is_active": true
+      }
+    ],
+    "cry_market_ticks": [
+      {
+        "asset_symbol": "BTC/USDT",
+        "provider_name": "Binance Public API",
+        "price": 96420.5,
+        "volume_24h": 2450000000,
+        "bid": 96418,
+        "ask": 96422,
+        "change_24h_pct": 2.34,
+        "fetched_at": "2026-12-24T17:00:00Z"
+      },
+      {
+        "asset_symbol": "BTC/USDT",
+        "provider_name": "Bybit Public API",
+        "price": 96510,
+        "volume_24h": 1820000000,
+        "bid": 96505,
+        "ask": 96514,
+        "change_24h_pct": 2.41,
+        "fetched_at": "2026-12-24T17:00:00Z"
+      },
+      {
+        "asset_symbol": "BTC/USDT",
+        "provider_name": "OKX Public API",
+        "price": 96385,
+        "volume_24h": 1640000000,
+        "bid": 96382,
+        "ask": 96389,
+        "change_24h_pct": 2.28,
+        "fetched_at": "2026-12-24T17:00:00Z"
+      },
+      {
+        "asset_symbol": "BTC/USDT",
+        "provider_name": "CoinGecko API",
+        "price": 96440,
+        "volume_24h": 41200000000,
+        "bid": 96440,
+        "ask": 96440,
+        "change_24h_pct": 2.35,
+        "fetched_at": "2026-12-24T17:00:00Z"
+      },
+      {
+        "asset_symbol": "ETH/USDT",
+        "provider_name": "Binance Public API",
+        "price": 3412.8,
+        "volume_24h": 980000000,
+        "bid": 3412,
+        "ask": 3413.5,
+        "change_24h_pct": 1.82,
+        "fetched_at": "2026-12-24T17:00:00Z"
+      },
+      {
+        "asset_symbol": "ETH/USDT",
+        "provider_name": "Kraken Public API",
+        "price": 3421.4,
+        "volume_24h": 310000000,
+        "bid": 3420.8,
+        "ask": 3422,
+        "change_24h_pct": 1.95,
+        "fetched_at": "2026-12-24T17:00:00Z"
+      },
+      {
+        "asset_symbol": "SOL/USDT",
+        "provider_name": "Binance Public API",
+        "price": 194.2,
+        "volume_24h": 540000000,
+        "bid": 194.1,
+        "ask": 194.3,
+        "change_24h_pct": 4.12,
+        "fetched_at": "2026-12-24T17:00:00Z"
+      },
+      {
+        "asset_symbol": "XAU/USD",
+        "provider_name": "MetaTrader 4 (Trade4 Bridge)",
+        "price": 2642.5,
+        "volume_24h": 120000,
+        "bid": 2642.1,
+        "ask": 2642.9,
+        "change_24h_pct": 0.45,
+        "fetched_at": "2026-12-24T17:00:00Z"
+      },
+      {
+        "asset_symbol": "BBCA.JK",
+        "provider_name": "Invezgo IDX API",
+        "price": 9850,
+        "volume_24h": 82500000,
+        "bid": 9825,
+        "ask": 9850,
+        "change_24h_pct": 1.03,
+        "fetched_at": "2026-12-24T17:00:00Z"
+      }
+    ],
+    "cry_portal_settings": [
+      {
+        "brand_name": "Stratum Crypto & Market Intelligence",
+        "tagline": "Multi-Source Open API Analytics, Power BI, Auto-Flows & Trading Advisor",
+        "logo_url": "",
+        "primary_color": "#f59e0b",
+        "default_theme": "dark",
+        "login_style": "right",
+        "login_background": "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=1920&q=80",
+        "login_note": "Dilindungi Kebijakan RBAC Stratum Core & Enkripsi AES-256-GCM."
+      }
+    ],
+    "cry_portfolios": [
+      {
+        "asset_symbol": "BTC/USDT",
+        "quantity": 0.35,
+        "avg_buy_price": 84200,
+        "current_price": 96430.25,
+        "current_value": 33750.59,
+        "pnl_pct": 14.53,
+        "owner_id": "admin"
+      },
+      {
+        "asset_symbol": "ETH/USDT",
+        "quantity": 4.5,
+        "avg_buy_price": 3100,
+        "current_price": 3417.1,
+        "current_value": 15376.95,
+        "pnl_pct": 10.23,
+        "owner_id": "admin"
+      },
+      {
+        "asset_symbol": "SOL/USDT",
+        "quantity": 45,
+        "avg_buy_price": 162,
+        "current_price": 194.2,
+        "current_value": 8739,
+        "pnl_pct": 19.88,
+        "owner_id": "admin"
+      }
+    ],
+    "cry_signals": [
+      {
+        "asset_symbol": "SOL/USDT",
+        "signal_type": "BUY",
+        "indicator": "RSI(14) + EMA20",
+        "score": 82,
+        "rsi_value": 31.4,
+        "summary": "Momentum naik kuat (+4.12% 24j), RSI mendekati oversold rebound.",
+        "status": "active",
+        "triggered_at": "2026-12-24T17:00:00Z"
+      },
+      {
+        "asset_symbol": "ETH/USDT",
+        "signal_type": "ARBITRAGE",
+        "indicator": "Multi-Exchange Spread",
+        "score": 74,
+        "rsi_value": 48.2,
+        "summary": "Spread 0.25% antara Binance ($3,412.80) dan Kraken ($3,421.40).",
+        "status": "active",
+        "triggered_at": "2026-12-24T17:00:00Z"
+      },
+      {
+        "asset_symbol": "BTC/USDT",
+        "signal_type": "HOLD",
+        "indicator": "VWAP + Spread",
+        "score": 65,
+        "rsi_value": 56.8,
+        "summary": "Harga konsolidasi di sekitar VWAP $96,439 dengan spread 0.13%.",
+        "status": "active",
+        "triggered_at": "2026-12-24T17:00:00Z"
+      }
+    ]
+  }
+}

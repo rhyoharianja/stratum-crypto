@@ -1,0 +1,82 @@
+{
+  "collection": "cry_ohlcv",
+  "label": "Data Candlestick OHLCV",
+  "icon": "bar-chart-2",
+  "note": "Data historis OHLCV untuk kalkulasi indikator teknikal & grafik.",
+  "primaryKey": "uuid",
+  "fields": [
+    {
+      "field": "asset_symbol",
+      "type": "string",
+      "nullable": false,
+      "unique": false,
+      "note": "",
+      "interface": "input",
+      "options": {}
+    },
+    {
+      "field": "timeframe",
+      "type": "string",
+      "nullable": false,
+      "unique": false,
+      "note": "",
+      "interface": "input",
+      "options": {},
+      "defaultValue": "1h"
+    },
+    {
+      "field": "open",
+      "type": "float",
+      "nullable": false,
+      "defaultValue": 0,
+      "note": "",
+      "interface": "input",
+      "options": {}
+    },
+    {
+      "field": "high",
+      "type": "float",
+      "nullable": false,
+      "defaultValue": 0,
+      "note": "",
+      "interface": "input",
+      "options": {}
+    },
+    {
+      "field": "low",
+      "type": "float",
+      "nullable": false,
+      "defaultValue": 0,
+      "note": "",
+      "interface": "input",
+      "options": {}
+    },
+    {
+      "field": "close",
+      "type": "float",
+      "nullable": false,
+      "defaultValue": 0,
+      "note": "",
+      "interface": "input",
+      "options": {}
+    },
+    {
+      "field": "volume",
+      "type": "float",
+      "nullable": true,
+      "defaultValue": 0,
+      "note": "",
+      "interface": "input",
+      "options": {}
+    },
+    {
+      "field": "timestamp",
+      "type": "string",
+      "nullable": false,
+      "unique": false,
+      "note": "",
+      "interface": "input",
+      "options": {}
+    }
+  ]
+}
