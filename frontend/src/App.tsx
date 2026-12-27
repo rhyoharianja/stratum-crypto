@@ -17,6 +17,7 @@ import {
   Radio,
   Type,
 } from 'lucide-react';
+import { LiveTradingChart } from './components/LiveTradingChart';
 
 type TabKey = 'overview' | 'apis' | 'flows' | 'bots';
 
@@ -255,6 +256,19 @@ export const App: React.FC = () => {
     }
   };
 
+  const semiManualTrade = async (assetSymbol: string, action: 'BUY' | 'SELL' | 'HOLD', amountUsd: number, executeNow: boolean) => {
+    try {
+      const res = await apiFetch('/crypto/trade/semi-manual', {
+        method: 'POST',
+        body: JSON.stringify({ assetSymbol, action, amountUsd, executeNow }),
+      });
+      setStatusMsg(`Trade Semi-Manual: ${res.data?.action} ${res.data?.asset_symbol} (${res.data?.approval_status})`);
+      await loadData();
+    } catch (err: any) {
+      setStatusMsg(err.message);
+    }
+  };
+
   if (!token) {
     const loginStyle = appearance?.login_style || 'right';
     const brandName = appearance?.brand_name || 'Stratum Crypto & Market Intelligence';
@@ -328,6 +342,7 @@ export const App: React.FC = () => {
   const assets = overview?.assets || [];
   const comparisons = overview?.comparisons || [];
   const signals = overview?.signals || [];
+  const ticks = overview?.ticks || [];
   const portfolios = overview?.portfolios || [];
   const dataSources = overview?.dataSources || [];
   const flows = overview?.flows || [];
@@ -428,8 +443,20 @@ export const App: React.FC = () => {
               <div className="card"><div style={{ fontSize: 12, color: 'var(--muted)' }}>Aset Watchlist</div><div style={{ fontSize: 28, fontWeight: 800, marginTop: 6 }}>{assets.length}</div></div>
               <div className="card"><div style={{ fontSize: 12, color: 'var(--muted)' }}>Sumber API Terikat</div><div style={{ fontSize: 28, fontWeight: 800, marginTop: 6, color: 'var(--sky)' }}>{dataSources.length}</div></div>
               <div className="card"><div style={{ fontSize: 12, color: 'var(--muted)' }}>Total Nilai Portofolio</div><div style={{ fontSize: 28, fontWeight: 800, marginTop: 6, color: 'var(--emerald)' }}>${totalPortfolio.toLocaleString('en-US', { maximumFractionDigits: 2 })}</div></div>
-              <div className="card"><div style={{ fontSize: 12, color: 'var(--muted)' }}>Bot &amp; Advisor Aktif</div><div style={{ fontSize: 28, fontWeight: 800, marginTop: 6, color: 'var(--accent)' }}>{bots.length}</div></div>
+              <div className="card"><div style={{ fontSize: '0.75rem', color: 'var(--muted)' }}>Bot &amp; Advisor Aktif</div><div style={{ fontSize: '1.75rem', fontWeight: 800, marginTop: 6, color: 'var(--accent)' }}>{bots.length}</div></div>
             </div>
+
+            <LiveTradingChart
+              assets={assets}
+              ticks={ticks}
+              comparisons={comparisons}
+              signals={signals}
+              orders={orders}
+              lastLiveAt={lastLiveAt}
+              onSemiManualTrade={semiManualTrade}
+              onApproveOrder={approveOrder}
+              onRunCompare={runCompare}
+            />
 
             <div className="card">
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>

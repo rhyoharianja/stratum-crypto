@@ -722,6 +722,48 @@ export async function register(ctx: StratumExtensionContext): Promise<void> {
     return reply.send({ data: updated });
   });
 
+  // 7b. Semi-Manual Trade from Live Chart (BUY / SELL / HOLD)
+  app.post('/crypto/trade/semi-manual', async (req: any, reply: any) => {
+    if (!req.user?.id) return reply.code(401).send({ error: 'Unauthorized' });
+    const body = (req.body || {}) as {
+      assetSymbol?: string;
+      action?: 'BUY' | 'SELL' | 'HOLD';
+      amountUsd?: number;
+      executeNow?: boolean;
+    };
+    const assetSymbol = String(body.assetSymbol || 'BTC/USDT').trim();
+    const action = (['BUY', 'SELL', 'HOLD'].includes(String(body.action || '').toUpperCase())
+      ? String(body.action).toUpperCase()
+      : 'BUY') as 'BUY' | 'SELL' | 'HOLD';
+    const amountUsd = Math.max(10, Number(body.amountUsd || 100));
+
+    const latestComp = await db('cry_comparisons').where({ asset_symbol: assetSymbol }).first();
+    const price = Number(latestComp?.vwap_price || latestComp?.median_price || 100);
+    const qty = price > 0 ? Math.round((amountUsd / price) * 10000) / 10000 : 1;
+
+    const orderHasUuid = await db.schema.hasColumn('cry_bot_orders', 'uuid');
+    const order: Record<string, any> = {
+      ...(orderHasUuid ? { uuid: newUuid() } : { id: newUuid() }),
+      strategy_id: 'semi-manual-terminal',
+      owner_id: String(req.user.id),
+      asset_symbol: assetSymbol,
+      action,
+      execution_mode: 'semi_auto',
+      price,
+      quantity: qty,
+      ai_reasoning:
+        action === 'HOLD'
+          ? `[Semi-Manual HOLD] Menahan posisi ${assetSymbol} @ VWAP $${price} (Spread ${latestComp?.spread_pct ?? 0}%).`
+          : `[Semi-Manual ${action}] Order ${action} ${assetSymbol} senilai $${amountUsd} @ VWAP $${price} (${latestComp?.best_buy_source || 'Multi-Source'}).`,
+      approval_status: action === 'HOLD' ? 'advised' : body.executeNow ? 'executed' : 'pending',
+      broker_order_id: body.executeNow ? `SM-${Date.now().toString().slice(-6)}` : '',
+      executed_at: new Date().toISOString(),
+    };
+
+    await db('cry_bot_orders').insert(order);
+    return reply.code(201).send({ data: order });
+  });
+
   // 8. Serve Frontend SPA at /crypto/
   if (fs.existsSync(frontendDist)) {
     const serveIndex = async (_req: any, reply: any) => {
