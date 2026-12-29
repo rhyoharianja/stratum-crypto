@@ -83,3 +83,4 @@ input, select {
 }
 .login-wrap { display: grid; grid-template-columns: 1fr 440px; min-height: 100vh; }
 @media (max-width: 900px) { .shell { grid-template-columns: 58px 1fr; } .drawer { display: none; } .login-wrap { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .shell { grid-template-columns: 1fr; } .rail { flex-direction: row; width: 100%; height: auto; border-right: 0; border-bottom: 1px solid var(--border); overflow-x: auto; padding: 8px 12px; } .grid-2, .kpi-grid { grid-template-columns: 1fr; } .main, .content { padding: 14px; } }
